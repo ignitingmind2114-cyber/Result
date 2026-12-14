@@ -702,8 +702,8 @@
         </div>
 
         <div class="rounded-2xl border border-brand-200/80 dark:border-brand-500/25 p-4 space-y-3 bg-brand-50/40 dark:bg-brand-500/10">
-          <h4 class="font-display font-bold text-brand-950 dark:text-brand-200">3. Zero-Cost Google Sheets Sync (Apps Script)</h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300">Deploy this script as a Google Apps Script Web App to push class results directly into Google Sheets from GitHub Pages.</p>
+          <h4 class="font-display font-bold text-brand-950 dark:text-brand-200">3. Cloud Sync: Laptop &harr; Android (Google Sheets)</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Push full class data &amp; results from your laptop to Google Sheets, then paste the same Web App URL on Android and tap <strong>Pull from Cloud</strong>.</p>
           <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Apps Script Web App URL</label>
             <div class="flex gap-2">
@@ -716,7 +716,10 @@
               <i data-lucide="code" class="w-3.5 h-3.5"></i> Copy Code.gs
             </button>
             <button type="button" id="btnPushToSheets" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl transition">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i> Push Results to Sheet
+              <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Push Results to Sheet
+            </button>
+            <button type="button" id="btnPullFromSheets" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl transition">
+              <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> Pull from Cloud
             </button>
           </div>
         </div>
@@ -1821,17 +1824,46 @@
     }
 
     function getAppsScriptTemplate() {
-      return `// Google Apps Script (Code.gs) for Shri Sadguru Junior College Result App
-// 1. Open a Google Sheet -> Extensions -> Apps Script -> Paste this code -> Deploy as Web App (Anyone).
+      return `// Google Apps Script (Code.gs) for Shri Sadguru Junior College Result App (2-Way Laptop <-> Android Sync)
+// Deploy as Web App: Execute as "Me", Who has access "Anyone".
 function doPost(e) {
   var data = JSON.parse(e.postData.contents);
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheetName = (data.examLabel || 'Results') + ' - ' + (data.className || 'Class');
-  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
-  sheet.clear();
-  sheet.appendRow(data.headers);
-  data.rows.forEach(function(r) { sheet.appendRow(r); });
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', count: data.rows.length }))
+
+  // 1. Update human-readable exam results tab
+  if (data.headers && data.rows) {
+    var sheetName = (data.examLabel || 'Results') + ' - ' + (data.className || 'Class');
+    var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+    sheet.clear();
+    sheet.appendRow(data.headers);
+    data.rows.forEach(function(r) { sheet.appendRow(r); });
+  }
+
+  // 2. Save full app state in 40k-char chunks inside _APP_SYNC for pulling on Android/other devices
+  if (data.stateJson) {
+    var syncSheet = ss.getSheetByName('_APP_SYNC') || ss.insertSheet('_APP_SYNC');
+    syncSheet.clear();
+    var str = String(data.stateJson);
+    var chunkSize = 40000;
+    for (var i = 0; i < str.length; i += chunkSize) {
+      syncSheet.appendRow([str.substring(i, i + chunkSize)]);
+    }
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var syncSheet = ss.getSheetByName('_APP_SYNC');
+  if (!syncSheet || syncSheet.getLastRow() === 0) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'empty' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var values = syncSheet.getRange(1, 1, syncSheet.getLastRow(), 1).getValues();
+  var fullJson = values.map(function(row) { return row[0] || ''; }).join('');
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', stateJson: fullJson }))
     .setMimeType(ContentService.MimeType.JSON);
 }`;
     }
@@ -2424,6 +2456,8 @@ function doPost(e) {
         const results = computeAllResults().sort((a, b) => a.student.roll - b.student.roll);
         const subjects = getActiveSubjects();
         const meta = getExamMeta();
+        state.gasUrl = url;
+        saveState();
         const payload = {
           examLabel: meta.label,
           className: `${state.settings.className} ${state.settings.division}`,
@@ -2432,18 +2466,49 @@ function doPost(e) {
             r.student.roll, r.student.name,
             ...subjects.map(s => r.subjectScores[s.id].raw),
             r.totalObtained, r.percentage, r.rank || '-', r.status
-          ])
+          ]),
+          stateJson: JSON.stringify(state)
         };
         try {
           await fetch(url, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
-          showToast('Sync request sent to Google Sheets!', 'success');
+          showToast('Full class data & results pushed to Cloud!', 'success');
         } catch (err) {
-          showToast('Sync failed — verify URL or use CSV export', 'error');
+          showToast('Push failed — verify URL or use JSON backup', 'error');
+        }
+      });
+
+      document.getElementById('btnPullFromSheets').addEventListener('click', async () => {
+        const url = (document.getElementById('gasUrlInput').value || state.gasUrl || '').trim();
+        if (!url || !url.startsWith('https://')) {
+          showToast('Paste your https:// Apps Script Web App URL first', 'error');
+          return;
+        }
+        state.gasUrl = url;
+        saveState();
+        showToast('Pulling data from Google Sheets...', 'info');
+        try {
+          const res = await fetch(url, { method: 'GET' });
+          const data = await res.json();
+          if (data.status === 'empty' || !data.stateJson) {
+            showToast('No cloud backup found yet — Push from laptop first', 'error');
+            return;
+          }
+          const parsed = JSON.parse(data.stateJson);
+          if (!Array.isArray(parsed.students) || !parsed.settings) {
+            throw new Error('Invalid cloud state');
+          }
+          state = { ...parsed, gasUrl: url, theme: state.theme };
+          saveState();
+          closeAllModals();
+          renderAll();
+          showToast(`Pulled ${state.students.length} students from Cloud!`, 'success');
+        } catch (err) {
+          showToast('Pull failed — redeploy Apps Script with latest Code.gs (Access: Anyone)', 'error');
         }
       });
 
