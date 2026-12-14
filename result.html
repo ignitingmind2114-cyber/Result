@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Sadguru Junior College — Modern Result Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#1e1b4b',
+              950: '#0f0e2c'
+            }
+          },
+          boxShadow: {
+            'soft': '0 2px 10px -3px rgba(15, 23, 42, 0.06), 0 4px 20px -6px rgba(15, 23, 42, 0.04)',
+            'card-hover': '0 12px 28px -8px rgba(79, 70, 229, 0.14), 0 4px 12px -4px rgba(15, 23, 42, 0.06)',
+            'paper': '0 20px 50px -15px rgba(15, 23, 42, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html.dark {
+      color-scheme: dark;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f6fb;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.07) 0px, transparent 42%);
+      background-attachment: fixed;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    html.dark body {
+      background-color: #090d16;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 45%);
+      color: #f1f5f9;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Glassmorphism surface */
+    .glass-bar {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html.dark .glass-bar {
+      background: rgba(15, 23, 42, 0.82);
+    }
+
+    /* Subtle animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel {
+      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+
+    /* Print Styles for Marksheet & Class Register */
+    @media print {
+      body, html.dark body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+      }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-card {
+        box-shadow: none !important;
+        border: 2px solid #1e293b !important;
+        margin: 0 !important;
+        padding: 18px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        page-break-inside: avoid;
+      }
+      .page-break { page-break-after: always; }
+      #printBatchContainer { display: block !important; }
+      #mainAppShell.printing-batch { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Batch Print Container -->
+  <div id="printBatchContainer" class="hidden p-4 bg-white text-slate-900"></div>
+
+  <!-- Main Application Shell -->
+  <div id="mainAppShell" class="flex-1 flex flex-col">
+
+    <!-- Modern Frosted Top Navigation Shell -->
+    <header class="no-print glass-bar border-b border-slate-200/80 dark:border-slate-800/80 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <!-- Row 1: Brand Identity & Utility Actions -->
+        <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <!-- Modern Emblem -->
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-brand-600/25 ring-1 ring-white/20">
+              <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <p id="headerSanstha" class="text-[10px] sm:text-[11px] font-bold tracking-widest text-brand-600 dark:text-brand-400 uppercase truncate">
+                Ahmednagar Jilha Maratha Vidya Prasarak Samaj's
+              </p>
+              <div class="flex items-center gap-2">
+                <h1 id="headerCollege" class="font-display text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+                  Shri Sadguru Junior College
+                </h1>
+                <span id="syncStatusPill" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/20">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Saved
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                <span id="headerClassBadge" class="font-semibold text-slate-700 dark:text-slate-300">11th Science • Div A</span>
+                <span>&middot;</span>
+                <span id="headerYearBadge" class="font-medium">AY 2026-27</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Action Cluster -->
+          <div class="flex items-center gap-2">
+            <!-- Exam Selector (Synced with segmented pills) -->
+            <div class="flex items-center bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-2.5 py-1.5">
+              <i data-lucide="calendar-check-2" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 mr-1.5 shrink-0"></i>
+              <label for="examSelector" class="sr-only">Active Exam</label>
+              <select id="examSelector" class="bg-transparent text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-1">
+                <option value="ut1" class="text-slate-900">Unit Test 1 (25M)</option>
+                <option value="term1" class="text-slate-900">First Term (50M)</option>
+                <option value="ut2" class="text-slate-900">Unit Test 2 (25M)</option>
+                <option value="annual" class="text-slate-900">Annual Exam (100M)</option>
+                <option value="combined" class="text-slate-900">Final Combined (MSBSHSE)</option>
+              </select>
+            </div>
+
+            <button id="btnThemeToggle" type="button" class="p-2 rounded-xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800 text-slate-600 dark:text-amber-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-xs" title="Toggle Light / Dark Mode" aria-label="Toggle theme">
+              <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+              <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+            </button>
+
+            <button id="btnSyncModal" type="button" class="inline-flex items-center gap-1.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl transition shadow-xs" title="Google Sheets Sync & Backup">
+              <i data-lucide="cloud-upload" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+              <span class="hidden md:inline">Sync</span>
+            </button>
+
+            <button id="btnQuickAddStudent" type="button" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm shadow-brand-600/25 transition active:scale-[0.98]">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Add Student</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2: Modern Pill Navigation Bar + Quick Exam Switcher -->
+        <div class="pb-3 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+          <nav class="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70" aria-label="Primary sections">
+            <button type="button" data-tab="dashboard" class="nav-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+              <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+              <span>Dashboard</span>
+            </button>
+            <button type="button" data-tab="marks" class="nav-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+              <i data-lucide="table-2" class="w-4 h-4"></i>
+              <span>Marks Entry</span>
+            </button>
+            <button type="button" data-tab="merit" class="nav-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+              <i data-lucide="trophy" class="w-4 h-4"></i>
+              <span>Result Register</span>
+            </button>
+            <button type="button" data-tab="marksheet" class="nav-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+              <i data-lucide="file-badge-2" class="w-4 h-4"></i>
+              <span>Marksheet</span>
+            </button>
+            <button type="button" data-tab="settings" class="nav-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              <span>Students &amp; Setup</span>
+            </button>
+          </nav>
+
+          <!-- Quick Exam Segmented Pills (Desktop) -->
+          <div class="hidden xl:inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60" id="examPillBar">
+            <button type="button" data-exam-pill="ut1" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">UT-1</button>
+            <button type="button" data-exam-pill="term1" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">Term-1</button>
+            <button type="button" data-exam-pill="ut2" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">UT-2</button>
+            <button type="button" data-exam-pill="annual" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">Annual</button>
+            <button type="button" data-exam-pill="combined" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">Combined</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="tab-panel animate-panel space-y-6">
+        <!-- Bento KPI Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4" id="dashboardKpis"></div>
+
+        <!-- Analytics Bento Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Subject-wise Performance</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Average score vs. pass rate across active subjects</p>
+              </div>
+              <span id="dashExamLabel" class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-200/60 dark:border-brand-500/20"></span>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="subjectBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 sm:p-6 flex flex-col">
+            <div class="mb-4">
+              <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Grade Standing</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">MSBSHSE class distribution</p>
+            </div>
+            <div class="relative h-72 w-full flex-1">
+              <canvas id="gradeDoughnutChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Merit Rankers & At-Risk Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h2 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">Top 5 Merit Rankers</h2>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">Highest aggregate performers</p>
+                </div>
+              </div>
+              <button type="button" id="btnViewFullMerit" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-50/70 dark:bg-brand-500/10 transition">
+                <span>Full Register</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+                <thead class="bg-slate-50/80 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
+                  <tr>
+                    <th class="py-3 px-5">Rank</th>
+                    <th class="py-3 px-3">Roll</th>
+                    <th class="py-3 px-3">Student Name</th>
+                    <th class="py-3 px-3 text-right">Total</th>
+                    <th class="py-3 px-3 text-right">Score</th>
+                    <th class="py-3 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="topMeritBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden flex flex-col">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                  <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h2 class="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white">Needs Attention</h2>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400">ATKT &amp; Fail alerts</p>
+                </div>
+              </div>
+              <span id="atRiskCount" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-200/60 dark:border-rose-500/20">0</span>
+            </div>
+            <div id="atRiskList" class="p-4 space-y-2.5 flex-1 overflow-y-auto max-h-80"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: MARKS ENTRY ==================== -->
+      <section id="tab-marks" class="tab-panel animate-panel hidden space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 space-y-3.5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">Marks Entry Sheet</h2>
+                <span id="marksExamChip" class="text-xs font-semibold px-3 py-0.5 rounded-full bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-200/70 dark:border-brand-500/20"></span>
+              </div>
+              <p id="marksFormulaNote" class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Type numeric marks or <code class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-md text-slate-700 dark:text-slate-200 font-semibold">AB</code> for absent. Totals, grades, and ranks auto-save instantly.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input id="marksSearchInput" type="text" placeholder="Search roll or name..." class="pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none w-48 sm:w-56 text-slate-900 dark:text-white placeholder-slate-400" />
+              </div>
+              <select id="marksStatusFilter" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/30 outline-none">
+                <option value="all">All Status</option>
+                <option value="pass">Passed Only</option>
+                <option value="atkt">ATKT / Fail</option>
+              </select>
+              <button type="button" id="btnExportMarksCsv" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                <i data-lucide="download" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                <span>CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="combinedReadonlyBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 px-4 py-3 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+            <span>
+              <strong>MSBSHSE Class 11th Combined Formula Active:</strong> Each subject score is automatically aggregated as
+              <code class="bg-amber-100 dark:bg-amber-500/20 px-1.5 py-0.5 rounded font-semibold">(UT1 [25] + First Term [50] + UT2 [25] + Annual [100]) ÷ 2 = 100</code>.
+              Switch to an individual exam above to edit raw marks.
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums" id="marksEntryTable">
+              <thead id="marksTableHead" class="bg-slate-50/90 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider border-b border-slate-200/80 dark:border-slate-800"></thead>
+              <tbody id="marksTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+              <tfoot id="marksTableFoot" class="bg-slate-50/90 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 font-semibold text-xs text-slate-700 dark:text-slate-300"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: RESULT REGISTER / MERIT LIST ==================== -->
+      <section id="tab-merit" class="tab-panel animate-panel hidden space-y-4">
+        <div class="no-print bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white">Consolidated Result Register</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Official class gazette with merit sorting, 1-tap parent WhatsApp, and print layout.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="meritSortSelect" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-brand-500/30">
+              <option value="roll">Sort: Roll No.</option>
+              <option value="rank">Sort: Merit Rank</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+            <select id="meritGradeFilter" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-slate-200 outline-none focus:ring-2 focus:ring-brand-500/30">
+              <option value="all">All Grades</option>
+              <option value="Distinction">Distinction (75%+)</option>
+              <option value="First Class">First Class (60–74%)</option>
+              <option value="Second Class">Second Class (45–59%)</option>
+              <option value="Pass Class">Pass Class (35–44%)</option>
+              <option value="ATKT">ATKT</option>
+              <option value="Fail">Fail</option>
+            </select>
+            <button type="button" id="btnPrintRegister" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm shadow-brand-600/20 transition">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print Register</span>
+            </button>
+            <button type="button" id="btnExportRegisterCsv" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm shadow-emerald-600/20 transition">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+              <span>Excel CSV</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Register Sheet -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden print-card">
+          <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 text-center bg-gradient-to-b from-slate-50/90 to-white dark:from-slate-800/40 dark:to-slate-900">
+            <p class="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 reg-sanstha"></p>
+            <h3 class="font-display text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white reg-college mt-0.5"></h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium reg-meta mt-1"></p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+              <thead id="meritTableHead" class="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider border-b border-slate-200/80 dark:border-slate-800"></thead>
+              <tbody id="meritTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+            </table>
+          </div>
+          <div class="hidden print-only p-6 mt-6">
+            <div class="grid grid-cols-3 gap-6 text-center text-xs font-semibold pt-8 text-slate-900">
+              <div><div class="border-t border-slate-800 pt-1.5 reg-teacher">Class Teacher</div></div>
+              <div><div class="border-t border-slate-800 pt-1.5">Exam Coordinator</div></div>
+              <div><div class="border-t border-slate-800 pt-1.5 reg-principal">Principal</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: MARKSHEET / PROGRESS CARD ==================== -->
+      <section id="tab-marksheet" class="tab-panel animate-panel hidden space-y-5">
+        <div class="no-print bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="marksheetStudentSelect" class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300">Student:</label>
+            <select id="marksheetStudentSelect" class="px-3.5 py-2 text-xs sm:text-sm font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 outline-none min-w-[230px]"></select>
+            <div class="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-white dark:bg-slate-800">
+              <button type="button" id="btnPrevMarksheet" class="p-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border-r border-slate-200 dark:border-slate-700 transition" title="Previous Student">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <button type="button" id="btnNextMarksheet" class="p-2 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="Next Student">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnWhatsappMarksheet" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm shadow-emerald-600/20 transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>WhatsApp Parent</span>
+            </button>
+            <button type="button" id="btnCopyMarksheetText" class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Copy</span>
+            </button>
+            <button type="button" id="btnPrintSingleMarksheet" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm shadow-brand-600/20 transition">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Print Card</span>
+            </button>
+            <button type="button" id="btnPrintAllMarksheets" class="inline-flex items-center gap-1.5 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
+              <i data-lucide="files" class="w-4 h-4"></i>
+              <span>Print All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Official Document Studio Preview -->
+        <div id="marksheetPreviewContainer" class="max-w-3xl mx-auto"></div>
+      </section>
+
+      <!-- ==================== TAB 5: STUDENTS & SETUP ==================== -->
+      <section id="tab-settings" class="tab-panel animate-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- College & Class Setup -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                </div>
+                <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Junior College Profile</h2>
+              </div>
+              <button type="button" id="btnSaveSettings" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm shadow-brand-600/20 transition">Save Changes</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Sanstha / Trust Name</label>
+                <input id="setSanstha" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Junior College Name</label>
+                <input id="setCollege" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Address / Branch</label>
+                <input id="setAddress" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Class &amp; Stream</label>
+                <input id="setClassName" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Division</label>
+                <input id="setDivision" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Academic Year</label>
+                <input id="setAcademicYear" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Passing Percentage (%)</label>
+                <input id="setPassPercent" type="number" min="20" max="50" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Class Teacher Name</label>
+                <input id="setTeacher" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Principal Name</label>
+                <input id="setPrincipal" type="text" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Configuration -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                  <i data-lucide="book-open" class="w-4 h-4"></i>
+                </div>
+                <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Subjects (MSBSHSE)</h2>
+              </div>
+              <button type="button" id="btnAddSubject" class="text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 px-3.5 py-2 rounded-xl transition">+ Add Subject</button>
+            </div>
+            <div id="subjectsConfigList" class="space-y-2.5 max-h-80 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Student Directory Management -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden">
+          <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Student Directory <span class="ml-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" id="studentCountBadge">0</span></h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Manage roll numbers, GR numbers, parent WhatsApp contacts, and co-scholastic grades.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer transition">
+                <i data-lucide="upload" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+                <span>Import CSV</span>
+                <input id="csvImportInput" type="file" accept=".csv" class="hidden" />
+              </label>
+              <button type="button" id="btnResetDemoData" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-rose-200 dark:border-rose-500/30 bg-rose-50/50 dark:bg-rose-500/10 hover:bg-rose-100/70 dark:hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Reset Sample</span>
+              </button>
+              <button type="button" id="btnAddStudentSettings" class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span>Add Student</span>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-nums">
+              <thead class="bg-slate-50/80 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-5">Roll</th>
+                  <th class="py-3 px-3">GR No.</th>
+                  <th class="py-3 px-3">Student Name</th>
+                  <th class="py-3 px-3">Parent WhatsApp</th>
+                  <th class="py-3 px-3">EVS / HPE</th>
+                  <th class="py-3 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentDirectoryBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT STUDENT ==================== -->
+  <div id="studentModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-2xl max-w-md w-full overflow-hidden animate-panel">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="studentModalTitle" class="font-display text-base font-bold text-slate-900 dark:text-white">Add New Student</h3>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="studentForm" class="p-6 space-y-4 text-sm">
+        <input type="hidden" id="editStudentId" />
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Roll No. *</label>
+            <input id="stuRoll" type="number" required min="1" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">GR / Seat No.</label>
+            <input id="stuGr" type="text" placeholder="e.g. 26-101" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Student Full Name *</label>
+          <input id="stuName" type="text" required placeholder="e.g. Aarav Santosh Deshmukh" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Father's WhatsApp</label>
+            <input id="stuFatherPhone" type="tel" placeholder="10-digit mobile" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Mother's WhatsApp</label>
+            <input id="stuMotherPhone" type="tel" placeholder="10-digit mobile" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">EVS Grade</label>
+            <select id="stuEvs" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none">
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">HPE Grade</label>
+            <select id="stuHpe" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none">
+              <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Attendance %</label>
+            <input id="stuAttendance" type="number" min="0" max="100" value="88" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none" />
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" class="close-modal px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-semibold rounded-xl bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/25 transition">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: GOOGLE SHEETS SYNC & BACKUP ==================== -->
+  <div id="syncModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden max-h-[90vh] flex flex-col animate-panel">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-display text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="cloud" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
+          <span>Google Sheets Sync &amp; Local Backup</span>
+        </h3>
+        <button type="button" class="close-modal text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 overflow-y-auto text-xs sm:text-sm">
+        <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 space-y-3 bg-slate-50/70 dark:bg-slate-800/40">
+          <h4 class="font-display font-bold text-slate-900 dark:text-white">1. Offline JSON Backup &amp; Restore</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Export all students, exam marks, and college settings as a single portable JSON file.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnDownloadBackup" class="inline-flex items-center gap-1.5 bg-slate-900 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-900 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Download JSON
+            </button>
+            <label class="inline-flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Restore JSON
+              <input id="jsonRestoreInput" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-brand-200/80 dark:border-brand-500/25 p-4 space-y-3 bg-brand-50/40 dark:bg-brand-500/10">
+          <h4 class="font-display font-bold text-brand-950 dark:text-brand-200">2. Zero-Cost Google Sheets Sync (Apps Script)</h4>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Deploy this script as a Google Apps Script Web App to push class results directly into Google Sheets from GitHub Pages.</p>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Apps Script Web App URL</label>
+            <div class="flex gap-2">
+              <input id="gasUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-brand-500/30" />
+              <button type="button" id="btnSaveGasUrl" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">Save</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button type="button" id="btnCopyGasCode" class="inline-flex items-center gap-1.5 bg-white dark:bg-slate-800 border border-brand-200 dark:border-brand-500/30 hover:bg-brand-50 dark:hover:bg-slate-700 text-brand-800 dark:text-brand-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition">
+              <i data-lucide="code" class="w-3.5 h-3.5"></i> Copy Code.gs
+            </button>
+            <button type="button" id="btnPushToSheets" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-1.5 rounded-xl transition">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i> Push Results to Sheet
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMATION ==================== -->
+  <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl shadow-2xl max-w-sm w-full p-6 space-y-4 animate-panel">
+      <h3 id="confirmTitle" class="font-display text-base font-bold text-slate-900 dark:text-white">Confirm Action</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"></p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" id="btnConfirmCancel" class="px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+        <button type="button" id="btnConfirmOk" class="px-4 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /* =========================================================================
+       SHRI SADGURU JUNIOR COLLEGE — MODERN RESULT STUDIO
+       ========================================================================= */
+
+    const STORAGE_KEY = 'ssjc_result_app_v1';
+
+    const EXAM_META = {
+      ut1:      { id: 'ut1',      label: 'Unit Test 1',            short: 'UT-1',     maxPerSub: 25,  isCombined: false },
+      term1:    { id: 'term1',    label: 'First Term Exam',        short: 'Term-1',   maxPerSub: 50,  isCombined: false },
+      ut2:      { id: 'ut2',      label: 'Unit Test 2',            short: 'UT-2',     maxPerSub: 25,  isCombined: false },
+      annual:   { id: 'annual',   label: 'Annual Examination',     short: 'Annual',   maxPerSub: 100, isCombined: false },
+      combined: { id: 'combined', label: 'Final Combined Result',  short: 'Combined', maxPerSub: 100, isCombined: true  }
+    };
+
+    function createDefaultState() {
+      return {
+        theme: 'light',
+        activeTab: 'dashboard',
+        activeExam: 'annual',
+        selectedMarksheetId: 's1',
+        gasUrl: '',
+        settings: {
+          sanstha: "Ahmednagar Jilha Maratha Vidya Prasarak Samaj's",
+          college: "Shri Sadguru Junior College",
+          address: "Mehekari, Tal. & Dist. Ahilyanagar (Maharashtra)",
+          className: "11th Science",
+          division: "Div A",
+          academicYear: "2026-27",
+          passPercent: 35,
+          teacher: "Class Teacher (11th Sci)",
+          principal: "Principal"
+        },
+        subjects: [
+          { id: 'eng',  name: 'English',     code: '01', active: true },
+          { id: 'mar',  name: 'Marathi',     code: '02', active: true },
+          { id: 'phy',  name: 'Physics',     code: '54', active: true },
+          { id: 'chem', name: 'Chemistry',   code: '55', active: true },
+          { id: 'math', name: 'Mathematics', code: '40', active: true },
+          { id: 'bio',  name: 'Biology',     code: '56', active: true }
+        ],
+        students: [
+          { id: 's1',  roll: 1,  gr: '26-101', name: 'Aarav Santosh Deshmukh',   fatherPhone: '9822110001', motherPhone: '9822110011', evs: 'A', hpe: 'A', attendance: 94, marks: { ut1: { eng:22, mar:23, phy:24, chem:23, math:25, bio:22 }, term1: { eng:44, mar:45, phy:47, chem:46, math:49, bio:45 }, ut2: { eng:23, mar:22, phy:24, chem:24, math:25, bio:23 }, annual: { eng:88, mar:90, phy:94, chem:91, math:97, bio:89 } } },
+          { id: 's2',  roll: 2,  gr: '26-102', name: 'Sakshi Rajesh Patil',      fatherPhone: '9822110002', motherPhone: '9822110012', evs: 'A', hpe: 'A', attendance: 92, marks: { ut1: { eng:24, mar:24, phy:22, chem:23, math:22, bio:24 }, term1: { eng:46, mar:47, phy:44, chem:45, math:43, bio:48 }, ut2: { eng:23, mar:24, phy:23, chem:23, math:22, bio:24 }, annual: { eng:92, mar:91, phy:87, chem:89, math:86, bio:95 } } },
+          { id: 's3',  roll: 3,  gr: '26-103', name: 'Omkar Pravin Shinde',      fatherPhone: '9822110003', motherPhone: '9822110013', evs: 'A', hpe: 'A', attendance: 85, marks: { ut1: { eng:18, mar:19, phy:20, chem:18, math:21, bio:17 }, term1: { eng:36, mar:38, phy:39, chem:35, math:41, bio:34 }, ut2: { eng:19, mar:20, phy:21, chem:19, math:22, bio:18 }, annual: { eng:74, mar:76, phy:78, chem:71, math:82, bio:70 } } },
+          { id: 's4',  roll: 4,  gr: '26-104', name: 'Vaishnavi Anil Kulkarni',  fatherPhone: '9822110004', motherPhone: '9822110014', evs: 'A', hpe: 'A', attendance: 96, marks: { ut1: { eng:23, mar:24, phy:23, chem:24, math:24, bio:23 }, term1: { eng:45, mar:46, phy:46, chem:47, math:48, bio:46 }, ut2: { eng:24, mar:23, phy:23, chem:24, math:24, bio:24 }, annual: { eng:90, mar:89, phy:91, chem:93, math:95, bio:92 } } },
+          { id: 's5',  roll: 5,  gr: '26-105', name: 'Rohit Deepak Pawar',       fatherPhone: '9822110005', motherPhone: '9822110015', evs: 'B', hpe: 'A', attendance: 79, marks: { ut1: { eng:14, mar:16, phy:13, chem:12, math:15, bio:14 }, term1: { eng:29, mar:32, phy:27, chem:25, math:30, bio:28 }, ut2: { eng:15, mar:17, phy:14, chem:13, math:16, bio:15 }, annual: { eng:58, mar:64, phy:54, chem:51, math:60, bio:57 } } },
+          { id: 's6',  roll: 6,  gr: '26-106', name: 'Pratiksha Sanjay Jadhav',  fatherPhone: '9822110006', motherPhone: '9822110016', evs: 'A', hpe: 'A', attendance: 89, marks: { ut1: { eng:20, mar:21, phy:19, chem:20, math:18, bio:22 }, term1: { eng:40, mar:42, phy:37, chem:39, math:36, bio:43 }, ut2: { eng:21, mar:22, phy:20, chem:21, math:19, bio:22 }, annual: { eng:81, mar:84, phy:75, chem:79, math:73, bio:86 } } },
+          { id: 's7',  roll: 7,  gr: '26-107', name: 'Vedant Mahesh Joshi',      fatherPhone: '9822110007', motherPhone: '9822110017', evs: 'B', hpe: 'B', attendance: 72, marks: { ut1: { eng:12, mar:14, phy:8,  chem:10, math:11, bio:12 }, term1: { eng:24, mar:28, phy:15, chem:20, math:22, bio:25 }, ut2: { eng:13, mar:15, phy:9,  chem:11, math:12, bio:13 }, annual: { eng:49, mar:56, phy:28, chem:41, math:45, bio:50 } } },
+          { id: 's8',  roll: 8,  gr: '26-108', name: 'Snehal Vijay Gaikwad',     fatherPhone: '9822110008', motherPhone: '9822110018', evs: 'A', hpe: 'A', attendance: 91, marks: { ut1: { eng:21, mar:22, phy:21, chem:22, math:20, bio:23 }, term1: { eng:42, mar:43, phy:41, chem:43, math:40, bio:45 }, ut2: { eng:22, mar:22, phy:22, chem:23, math:21, bio:23 }, annual: { eng:84, mar:85, phy:82, chem:86, math:80, bio:89 } } },
+          { id: 's9',  roll: 9,  gr: '26-109', name: 'Siddharth Ganesh Bhosale', fatherPhone: '9822110009', motherPhone: '9822110019', evs: 'B', hpe: 'A', attendance: 68, marks: { ut1: { eng:11, mar:13, phy:7,  chem:6,  math:8,  bio:10 }, term1: { eng:22, mar:26, phy:14, chem:13, math:15, bio:21 }, ut2: { eng:12, mar:13, phy:8,  chem:7,  math:9,  bio:11 }, annual: { eng:44, mar:52, phy:26, chem:24, math:30, bio:42 } } },
+          { id: 's10', roll: 10, gr: '26-110', name: 'Rutuja Prakash More',      fatherPhone: '9822110010', motherPhone: '9822110020', evs: 'A', hpe: 'A', attendance: 88, marks: { ut1: { eng:19, mar:20, phy:17, chem:18, math:16, bio:20 }, term1: { eng:38, mar:40, phy:34, chem:36, math:33, bio:40 }, ut2: { eng:20, mar:21, phy:18, chem:19, math:17, bio:21 }, annual: { eng:76, mar:79, phy:68, chem:72, math:66, bio:80 } } },
+          { id: 's11', roll: 11, gr: '26-111', name: 'Aditya Ramesh Chavan',     fatherPhone: '9822110021', motherPhone: '9822110031', evs: 'B', hpe: 'A', attendance: 81, marks: { ut1: { eng:15, mar:15, phy:16, chem:14, math:17, bio:13 }, term1: { eng:30, mar:31, phy:33, chem:29, math:35, bio:27 }, ut2: { eng:16, mar:16, phy:17, chem:15, math:18, bio:14 }, annual: { eng:61, mar:63, phy:66, chem:58, math:70, bio:54 } } },
+          { id: 's12', roll: 12, gr: '26-112', name: 'Tanvi Balasaheb Kale',     fatherPhone: '9822110022', motherPhone: '9822110032', evs: 'A', hpe: 'A', attendance: 93, marks: { ut1: { eng:22, mar:23, phy:20, chem:21, math:21, bio:23 }, term1: { eng:44, mar:45, phy:40, chem:42, math:42, bio:46 }, ut2: { eng:22, mar:23, phy:21, chem:22, math:22, bio:23 }, annual: { eng:87, mar:88, phy:81, chem:84, math:83, bio:91 } } }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let barChartInstance = null;
+    let doughnutChartInstance = null;
+    let pendingConfirmAction = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects) && parsed.settings) {
+            return { theme: 'light', ...parsed };
+          }
+        }
+      } catch (e) {}
+      return createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const styles = type === 'error'
+        ? 'bg-rose-600 text-white shadow-rose-600/30'
+        : type === 'info'
+          ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 shadow-slate-900/20'
+          : 'bg-emerald-600 text-white shadow-emerald-600/30';
+      el.className = `${styles} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2500);
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmAction = onConfirm;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAllModals() {
+      ['studentModal', 'syncModal', 'confirmModal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      });
+      pendingConfirmAction = null;
+    }
+
+    /* ================= CORE CALCULATION ENGINE ================= */
+    function getActiveSubjects() {
+      return state.subjects.filter(s => s.active);
+    }
+
+    function getExamMeta(examId = state.activeExam) {
+      return EXAM_META[examId] || EXAM_META.annual;
+    }
+
+    function getPassMarkForExam(examId = state.activeExam) {
+      const maxM = getExamMeta(examId).maxPerSub;
+      const pct = Number(state.settings.passPercent) || 35;
+      return Math.ceil((maxM * pct) / 100);
+    }
+
+    function getStudentSubjectMark(student, subjectId, examId = state.activeExam) {
+      if (examId === 'combined') {
+        const parts = ['ut1', 'term1', 'ut2', 'annual'];
+        let sum = 0;
+        let hasAny = false;
+        let allAb = true;
+        for (const p of parts) {
+          const val = student.marks && student.marks[p] ? student.marks[p][subjectId] : '';
+          if (val !== '' && val !== null && val !== undefined) {
+            hasAny = true;
+            if (String(val).toUpperCase() !== 'AB') {
+              allAb = false;
+              const num = Number(val);
+              if (!isNaN(num)) sum += num;
+            }
+          }
+        }
+        if (!hasAny) return '';
+        if (allAb) return 'AB';
+        return Math.round(sum / 2);
+      }
+      const examObj = (student.marks && student.marks[examId]) || {};
+      const v = examObj[subjectId];
+      if (v === undefined || v === null) return '';
+      return v;
+    }
+
+    function computeStudentResult(student, examId = state.activeExam) {
+      const subjects = getActiveSubjects();
+      const meta = getExamMeta(examId);
+      const maxPerSub = meta.maxPerSub;
+      const passMark = getPassMarkForExam(examId);
+      const totalMax = subjects.length * maxPerSub;
+
+      let totalObtained = 0;
+      let failedSubjects = [];
+      let absentSubjects = [];
+      const subjectScores = {};
+
+      subjects.forEach(sub => {
+        const raw = getStudentSubjectMark(student, sub.id, examId);
+        const isAb = String(raw).toUpperCase() === 'AB';
+        const num = (!isAb && raw !== '' && !isNaN(Number(raw))) ? Number(raw) : 0;
+        const isPass = !isAb && raw !== '' && num >= passMark;
+
+        subjectScores[sub.id] = { raw: raw === '' ? '-' : raw, num, isAb, isPass };
+        totalObtained += num;
+        if (isAb) {
+          absentSubjects.push(sub.name);
+          failedSubjects.push(sub.name);
+        } else if (raw === '' || num < passMark) {
+          failedSubjects.push(sub.name);
+        }
+      });
+
+      const percentage = totalMax > 0 ? Number(((totalObtained / totalMax) * 100).toFixed(2)) : 0;
+      let status = 'PASS';
+      let grade = 'Pass Class';
+
+      if (failedSubjects.length > 0) {
+        status = failedSubjects.length <= 2 ? 'ATKT' : 'FAIL';
+        grade = status;
+      } else {
+        if (percentage >= 75) grade = 'Distinction';
+        else if (percentage >= 60) grade = 'First Class';
+        else if (percentage >= 45) grade = 'Second Class';
+        else grade = 'Pass Class';
+      }
+
+      return { student, subjectScores, totalObtained, totalMax, percentage, failedSubjects, absentSubjects, status, grade, rank: null };
+    }
+
+    function computeAllResults(examId = state.activeExam) {
+      const results = state.students.map(s => computeStudentResult(s, examId));
+      const passed = results
+        .filter(r => r.status === 'PASS')
+        .sort((a, b) => b.totalObtained - a.totalObtained || a.student.roll - b.student.roll);
+
+      let currentRank = 0;
+      let prevTotal = -1;
+      passed.forEach((r, idx) => {
+        if (r.totalObtained !== prevTotal) {
+          currentRank = idx + 1;
+          prevTotal = r.totalObtained;
+        }
+        r.rank = currentRank;
+      });
+      return results;
+    }
+
+    /* ================= HEADER & TAB NAVIGATION ================= */
+    function renderHeader() {
+      applyTheme();
+      document.getElementById('headerSanstha').textContent = state.settings.sanstha;
+      document.getElementById('headerCollege').textContent = state.settings.college;
+      document.getElementById('headerClassBadge').textContent = `${state.settings.className} • ${state.settings.division}`;
+      document.getElementById('headerYearBadge').textContent = `AY ${state.settings.academicYear}`;
+      document.getElementById('examSelector').value = state.activeExam;
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.className = isActive
+          ? 'nav-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm ring-1 ring-slate-200/70 dark:ring-slate-700'
+          : 'nav-tab flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      document.querySelectorAll('.exam-pill').forEach(btn => {
+        const isActive = btn.dataset.examPill === state.activeExam;
+        btn.className = isActive
+          ? 'exam-pill px-2.5 py-1 rounded-xl text-xs font-bold transition bg-brand-600 text-white shadow-xs'
+          : 'exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+      });
+
+      document.querySelectorAll('.tab-panel').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== `tab-${state.activeTab}`);
+      });
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      renderAll();
+    }
+
+    /* ================= TAB 1: DASHBOARD ================= */
+    function renderDashboard(results) {
+      const total = results.length;
+      const passed = results.filter(r => r.status === 'PASS');
+      const distinction = results.filter(r => r.grade === 'Distinction');
+      const atRisk = results.filter(r => r.status !== 'PASS');
+      const passRate = total > 0 ? Number(((passed.length / total) * 100).toFixed(1)) : 0;
+      const avgPct = total > 0 ? (results.reduce((a, r) => a + r.percentage, 0) / total).toFixed(1) : '0.0';
+      const topper = passed.length > 0
+        ? [...passed].sort((a, b) => b.totalObtained - a.totalObtained)[0]
+        : null;
+
+      document.getElementById('dashExamLabel').textContent = `${getExamMeta().label} • ${getExamMeta().maxPerSub}M/Sub`;
+
+      document.getElementById('dashboardKpis').innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Students</span>
+            <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">${total}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${getActiveSubjects().length} active subjects</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Pass Rate</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 tabular-nums">${passRate.toFixed(1)}%</p>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-2">
+            <div class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width:${passRate}%"></div>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">${passed.length} Passed &middot; ${atRisk.length} ATKT/Fail</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Distinction</span>
+            <span class="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display text-3xl font-extrabold text-brand-600 dark:text-brand-400 mt-2 tabular-nums">${distinction.length}</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${total > 0 ? ((distinction.length / total) * 100).toFixed(0) : 0}% scored 75%+</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft hover:shadow-card-hover hover:-translate-y-0.5 transition-all p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Class Avg</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i data-lucide="bar-chart-3" class="w-4 h-4"></i></span>
+          </div>
+          <p class="font-display text-3xl font-extrabold text-amber-600 dark:text-amber-400 mt-2 tabular-nums">${avgPct}%</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Pass criteria: ${state.settings.passPercent}%</p>
+        </div>
+
+        <div class="col-span-2 md:col-span-1 relative overflow-hidden bg-gradient-to-br from-brand-600 via-indigo-700 to-violet-800 rounded-3xl shadow-md shadow-brand-600/20 hover:-translate-y-0.5 transition-all p-5 text-white">
+          <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Class Topper</span>
+            <i data-lucide="crown" class="w-4 h-4 text-amber-300"></i>
+          </div>
+          <p class="font-display text-base font-extrabold mt-2.5 truncate">${topper ? escapeHtml(topper.student.name) : '—'}</p>
+          <p class="text-xs text-indigo-100 mt-1 font-semibold tabular-nums">${topper ? `${topper.percentage.toFixed(2)}% (${topper.totalObtained}/${topper.totalMax})` : 'No passed students'}</p>
+        </div>
+      `;
+
+      // Top 5 Merit Table
+      const top5 = [...passed].sort((a, b) => (a.rank || 999) - (b.rank || 999)).slice(0, 5);
+      const topBody = document.getElementById('topMeritBody');
+      if (top5.length === 0) {
+        topBody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-xs">No passed students in this exam yet.</td></tr>`;
+      } else {
+        topBody.innerHTML = top5.map(r => {
+          const badge = r.rank === 1 ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-300/80 dark:border-amber-500/30'
+            : r.rank === 2 ? 'bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 border-slate-300 dark:border-slate-600'
+            : r.rank === 3 ? 'bg-orange-100 dark:bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-300/80 dark:border-orange-500/30'
+            : 'bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 border-brand-200 dark:border-brand-500/25';
+          return `
+            <tr class="hover:bg-slate-50/90 dark:hover:bg-slate-800/50 transition">
+              <td class="py-3 px-5"><span class="inline-flex items-center justify-center w-6 h-6 rounded-full border text-xs font-bold ${badge}">${r.rank}</span></td>
+              <td class="py-3 px-3 font-medium text-slate-500 dark:text-slate-400">${r.student.roll}</td>
+              <td class="py-3 px-3 font-semibold text-slate-900 dark:text-white">${escapeHtml(r.student.name)}</td>
+              <td class="py-3 px-3 text-right font-semibold text-slate-700 dark:text-slate-300">${r.totalObtained}/${r.totalMax}</td>
+              <td class="py-3 px-3 text-right">
+                <span class="inline-block px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-xs">${r.percentage.toFixed(1)}%</span>
+              </td>
+              <td class="py-3 px-5 text-right whitespace-nowrap space-x-1.5">
+                <button type="button" data-action="open-marksheet" data-id="${r.student.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Card</button>
+                <span class="text-slate-300 dark:text-slate-700">&middot;</span>
+                <button type="button" data-action="wa-student" data-id="${r.student.id}" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">WhatsApp</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Needs Attention List
+      document.getElementById('atRiskCount').textContent = atRisk.length;
+      const riskEl = document.getElementById('atRiskList');
+      if (atRisk.length === 0) {
+        riskEl.innerHTML = `
+          <div class="text-center py-8 text-emerald-700 dark:text-emerald-300 bg-emerald-50/70 dark:bg-emerald-500/10 rounded-2xl border border-emerald-200/60 dark:border-emerald-500/20">
+            <p class="font-display font-bold text-sm">100% Pass Result</p>
+            <p class="text-xs opacity-80 mt-1">Every student cleared all active subjects.</p>
+          </div>
+        `;
+      } else {
+        riskEl.innerHTML = atRisk.map(r => `
+          <div class="p-3.5 rounded-2xl border border-rose-200/70 dark:border-rose-500/20 bg-rose-50/50 dark:bg-rose-500/10 flex items-start justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">Roll ${r.student.roll} &middot; ${escapeHtml(r.student.name)}</p>
+              <p class="text-[11px] text-rose-700 dark:text-rose-300 font-semibold mt-0.5">
+                ${r.status}: ${escapeHtml(r.failedSubjects.join(', '))}
+              </p>
+            </div>
+            <button type="button" data-action="wa-student" data-id="${r.student.id}" class="shrink-0 text-[11px] font-semibold bg-white dark:bg-slate-800 border border-rose-200 dark:border-rose-500/30 hover:bg-rose-100 dark:hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 px-2.5 py-1.5 rounded-xl transition shadow-xs">
+              Alert
+            </button>
+          </div>
+        `).join('');
+      }
+
+      renderDashboardCharts(results);
+    }
+
+    function renderDashboardCharts(results) {
+      const isDark = state.theme === 'dark';
+      const gridColor = isDark ? 'rgba(148, 163, 184, 0.12)' : 'rgba(148, 163, 184, 0.2)';
+      const tickColor = isDark ? '#94a3b8' : '#64748b';
+      const subjects = getActiveSubjects();
+      const maxPerSub = getExamMeta().maxPerSub;
+      const labels = subjects.map(s => s.name);
+
+      const avgPcts = subjects.map(sub => {
+        if (results.length === 0 || maxPerSub === 0) return 0;
+        const sum = results.reduce((acc, r) => acc + (r.subjectScores[sub.id]?.num || 0), 0);
+        return Number(((sum / (results.length * maxPerSub)) * 100).toFixed(1));
+      });
+
+      const passPcts = subjects.map(sub => {
+        if (results.length === 0) return 0;
+        const passCnt = results.filter(r => r.subjectScores[sub.id]?.isPass).length;
+        return Number(((passCnt / results.length) * 100).toFixed(1));
+      });
+
+      const barCtx = document.getElementById('subjectBarChart').getContext('2d');
+      if (barChartInstance) barChartInstance.destroy();
+      barChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Avg Score %',
+              data: avgPcts,
+              backgroundColor: '#6366f1',
+              borderRadius: 8,
+              borderSkipped: false,
+              maxBarThickness: 28
+            },
+            {
+              label: 'Pass Rate %',
+              data: passPcts,
+              backgroundColor: '#10b981',
+              borderRadius: 8,
+              borderSkipped: false,
+              maxBarThickness: 28
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: gridColor },
+              border: { display: false },
+              ticks: { color: tickColor, callback: v => v + '%', font: { size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: tickColor, font: { size: 11, weight: '600' } }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: tickColor, usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 16, font: { size: 11, weight: '600' } }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              padding: 10,
+              cornerRadius: 10
+            }
+          }
+        }
+      });
+
+      const gradeCounts = {
+        'Distinction': 0,
+        'First Class': 0,
+        'Second Class': 0,
+        'Pass Class': 0,
+        'ATKT': 0,
+        'Fail': 0
+      };
+      results.forEach(r => {
+        if (r.status === 'ATKT') gradeCounts['ATKT']++;
+        else if (r.status === 'FAIL') gradeCounts['Fail']++;
+        else if (gradeCounts[r.grade] !== undefined) gradeCounts[r.grade]++;
+      });
+
+      const doughCtx = document.getElementById('gradeDoughnutChart').getContext('2d');
+      if (doughnutChartInstance) doughnutChartInstance.destroy();
+      doughnutChartInstance = new Chart(doughCtx, {
+        type: 'doughnut',
+        data: {
+          labels: Object.keys(gradeCounts),
+          datasets: [{
+            data: Object.values(gradeCounts),
+            backgroundColor: ['#6366f1', '#10b981', '#0ea5e9', '#f59e0b', '#fb923c', '#f43f5e'],
+            borderWidth: 3,
+            borderColor: isDark ? '#0f172a' : '#ffffff',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '66%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: tickColor, usePointStyle: true, pointStyle: 'circle', boxWidth: 8, padding: 12, font: { size: 11, weight: '500' } }
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              padding: 10,
+              cornerRadius: 10
+            }
+          }
+        }
+      });
+    }
+
+    /* ================= TAB 2: MARKS ENTRY ================= */
+    function renderMarksEntry(results) {
+      const meta = getExamMeta();
+      const subjects = getActiveSubjects();
+      const passMark = getPassMarkForExam();
+      const search = (document.getElementById('marksSearchInput').value || '').toLowerCase().trim();
+      const statusFilter = document.getElementById('marksStatusFilter').value;
+
+      document.getElementById('marksExamChip').textContent = `${meta.label} • Max ${meta.maxPerSub} • Pass ${passMark}`;
+      document.getElementById('combinedReadonlyBanner').classList.toggle('hidden', !meta.isCombined);
+
+      document.getElementById('marksTableHead').innerHTML = `
+        <tr>
+          <th class="py-3.5 px-4 sticky left-0 bg-slate-50/95 dark:bg-slate-800/95 z-10">Roll</th>
+          <th class="py-3.5 px-3 min-w-[170px]">Student Name</th>
+          ${subjects.map(s => `<th class="py-3.5 px-2 text-center min-w-[82px]">${escapeHtml(s.name)}<div class="text-[10px] font-normal text-slate-400">/${meta.maxPerSub}</div></th>`).join('')}
+          <th class="py-3.5 px-3 text-right">Total</th>
+          <th class="py-3.5 px-3 text-right">%</th>
+          <th class="py-3.5 px-4 text-center">Status</th>
+        </tr>
+      `;
+
+      const filtered = results
+        .filter(r => {
+          if (search && !r.student.name.toLowerCase().includes(search) && !String(r.student.roll).includes(search)) return false;
+          if (statusFilter === 'pass' && r.status !== 'PASS') return false;
+          if (statusFilter === 'atkt' && r.status === 'PASS') return false;
+          return true;
+        })
+        .sort((a, b) => a.student.roll - b.student.roll);
+
+      const bodyEl = document.getElementById('marksTableBody');
+      const footEl = document.getElementById('marksTableFoot');
+
+      if (filtered.length === 0) {
+        bodyEl.innerHTML = `<tr><td colspan="${subjects.length + 5}" class="py-10 text-center text-slate-400 text-xs">No matching students found.</td></tr>`;
+        footEl.innerHTML = '';
+        return;
+      }
+
+      bodyEl.innerHTML = filtered.map(r => {
+        const badgeCls = r.status === 'PASS'
+          ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/25'
+          : r.status === 'ATKT'
+            ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/25'
+            : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/25';
+
+        const cells = subjects.map(sub => {
+          const sc = r.subjectScores[sub.id];
+          const valStr = sc.raw === '-' ? '' : String(sc.raw);
+          const inputTone = !sc.isPass && valStr !== ''
+            ? 'border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold'
+            : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white font-semibold';
+
+          if (meta.isCombined) {
+            return `<td class="py-2.5 px-2 text-center"><span class="inline-block px-2.5 py-1 rounded-lg text-xs ${!sc.isPass ? 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold' : 'text-slate-800 dark:text-slate-200 font-semibold'}">${sc.raw}</span></td>`;
+          }
+          return `
+            <td class="py-2 px-1.5 text-center">
+              <input
+                type="text"
+                inputmode="decimal"
+                value="${escapeHtml(valStr)}"
+                data-student-id="${r.student.id}"
+                data-subject-id="${sub.id}"
+                class="mark-input w-16 text-center px-2 py-1.5 rounded-xl border text-xs sm:text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none transition ${inputTone}"
+                placeholder="—"
+              />
+            </td>
+          `;
+        }).join('');
+
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition" data-row-student="${r.student.id}">
+            <td class="py-2.5 px-4 font-bold text-slate-600 dark:text-slate-400 sticky left-0 bg-white dark:bg-slate-900">${r.student.roll}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">${escapeHtml(r.student.name)}</td>
+            ${cells}
+            <td class="py-2.5 px-3 text-right font-bold text-slate-800 dark:text-slate-200 row-total">${r.totalObtained}/${r.totalMax}</td>
+            <td class="py-2.5 px-3 text-right font-bold text-brand-600 dark:text-brand-400 row-pct">${r.percentage.toFixed(1)}%</td>
+            <td class="py-2.5 px-4 text-center">
+              <span class="row-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${badgeCls}">${r.status}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Subject Average Footer Row
+      const subAvgs = subjects.map(sub => {
+        const sum = filtered.reduce((acc, r) => acc + (r.subjectScores[sub.id]?.num || 0), 0);
+        return (sum / filtered.length).toFixed(1);
+      });
+      const overallAvg = (filtered.reduce((acc, r) => acc + r.percentage, 0) / filtered.length).toFixed(1);
+      footEl.innerHTML = `
+        <tr>
+          <td colspan="2" class="py-3 px-4 text-left uppercase tracking-wider text-[11px] text-slate-500 dark:text-slate-400">Class Average (${filtered.length})</td>
+          ${subAvgs.map(a => `<td class="py-3 px-2 text-center text-slate-700 dark:text-slate-300">${a}</td>`).join('')}
+          <td class="py-3 px-3 text-right text-slate-500 dark:text-slate-400">—</td>
+          <td class="py-3 px-3 text-right font-bold text-brand-600 dark:text-brand-400">${overallAvg}%</td>
+          <td class="py-3 px-4 text-center text-slate-400">—</td>
+        </tr>
+      `;
+    }
+
+    function handleMarkInputChange(inputEl) {
+      const studentId = inputEl.dataset.studentId;
+      const subjectId = inputEl.dataset.subjectId;
+      const examId = state.activeExam;
+      const maxM = getExamMeta(examId).maxPerSub;
+
+      const student = state.students.find(s => s.id === studentId);
+      if (!student) return;
+      if (!student.marks) student.marks = {};
+      if (!student.marks[examId]) student.marks[examId] = {};
+
+      let raw = inputEl.value.trim().toUpperCase();
+      if (raw === '') {
+        student.marks[examId][subjectId] = '';
+      } else if (raw === 'AB' || raw === 'A') {
+        student.marks[examId][subjectId] = 'AB';
+        inputEl.value = 'AB';
+      } else {
+        let num = Number(raw);
+        if (isNaN(num)) {
+          inputEl.value = student.marks[examId][subjectId] ?? '';
+          showToast('Enter a valid number or AB for absent', 'error');
+          return;
+        }
+        if (num < 0) num = 0;
+        if (num > maxM) {
+          num = maxM;
+          showToast(`Maximum marks for this exam is ${maxM}`, 'info');
+        }
+        student.marks[examId][subjectId] = num;
+        inputEl.value = num;
+      }
+
+      saveState();
+
+      const r = computeStudentResult(student, examId);
+      const sc = r.subjectScores[subjectId];
+      inputEl.className = 'mark-input w-16 text-center px-2 py-1.5 rounded-xl border text-xs sm:text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none transition ' + (
+        !sc.isPass && inputEl.value !== ''
+          ? 'border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 font-bold'
+          : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 text-slate-900 dark:text-white font-semibold'
+      );
+
+      const row = inputEl.closest('tr');
+      if (row) {
+        row.querySelector('.row-total').textContent = `${r.totalObtained}/${r.totalMax}`;
+        row.querySelector('.row-pct').textContent = `${r.percentage.toFixed(1)}%`;
+        const stEl = row.querySelector('.row-status');
+        stEl.textContent = r.status;
+        stEl.className = 'row-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[11px] font-bold ' + (
+          r.status === 'PASS' ? 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-500/25'
+            : r.status === 'ATKT' ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-500/25'
+            : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-500/25'
+        );
+      }
+    }
+
+    /* ================= TAB 3: RESULT REGISTER / MERIT LIST ================= */
+    function renderMeritRegister(results) {
+      const subjects = getActiveSubjects();
+      const meta = getExamMeta();
+      const sortBy = document.getElementById('meritSortSelect').value;
+      const gradeFilter = document.getElementById('meritGradeFilter').value;
+
+      document.querySelectorAll('.reg-sanstha').forEach(el => el.textContent = state.settings.sanstha);
+      document.querySelectorAll('.reg-college').forEach(el => el.textContent = state.settings.college);
+      document.querySelectorAll('.reg-meta').forEach(el => {
+        el.textContent = `${state.settings.className} (${state.settings.division}) • ${meta.label} • Academic Year ${state.settings.academicYear}`;
+      });
+      document.querySelectorAll('.reg-teacher').forEach(el => el.textContent = state.settings.teacher || 'Class Teacher');
+      document.querySelectorAll('.reg-principal').forEach(el => el.textContent = state.settings.principal || 'Principal');
+
+      document.getElementById('meritTableHead').innerHTML = `
+        <tr>
+          <th class="py-3 px-4">Roll</th>
+          <th class="py-3 px-3 min-w-[160px]">Student Name</th>
+          ${subjects.map(s => `<th class="py-3 px-2 text-center">${escapeHtml(s.name.slice(0, 4))}.</th>`).join('')}
+          <th class="py-3 px-3 text-right">Total</th>
+          <th class="py-3 px-3 text-right">%</th>
+          <th class="py-3 px-2.5 text-center">Rank</th>
+          <th class="py-3 px-3 text-center">Grade</th>
+          <th class="py-3 px-4 text-right no-print">Actions</th>
+        </tr>
+      `;
+
+      let list = results.filter(r => {
+        if (gradeFilter === 'all') return true;
+        if (gradeFilter === 'ATKT') return r.status === 'ATKT';
+        if (gradeFilter === 'Fail') return r.status === 'FAIL';
+        return r.status === 'PASS' && r.grade === gradeFilter;
+      });
+
+      if (sortBy === 'roll') list.sort((a, b) => a.student.roll - b.student.roll);
+      else if (sortBy === 'rank') list.sort((a, b) => (a.rank || 9999) - (b.rank || 9999) || b.totalObtained - a.totalObtained);
+      else if (sortBy === 'name') list.sort((a, b) => a.student.name.localeCompare(b.student.name));
+
+      const bodyEl = document.getElementById('meritTableBody');
+      if (list.length === 0) {
+        bodyEl.innerHTML = `<tr><td colspan="${subjects.length + 7}" class="py-10 text-center text-slate-400 text-xs">No records match the selected filter.</td></tr>`;
+        return;
+      }
+
+      bodyEl.innerHTML = list.map(r => {
+        const gradeCls = r.status === 'PASS'
+          ? (r.grade === 'Distinction' ? 'bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300' : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300')
+          : r.status === 'ATKT' ? 'bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300' : 'bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300';
+
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4 font-bold text-slate-600 dark:text-slate-400">${r.student.roll}</td>
+            <td class="py-3 px-3 font-semibold text-slate-900 dark:text-white">${escapeHtml(r.student.name)}</td>
+            ${subjects.map(s => {
+              const sc = r.subjectScores[s.id];
+              return `<td class="py-3 px-2 text-center ${!sc.isPass ? 'text-rose-600 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300'}">${sc.raw}</td>`;
+            }).join('')}
+            <td class="py-3 px-3 text-right font-bold text-slate-900 dark:text-white">${r.totalObtained}/${r.totalMax}</td>
+            <td class="py-3 px-3 text-right font-bold text-brand-600 dark:text-brand-400">${r.percentage.toFixed(1)}%</td>
+            <td class="py-3 px-2.5 text-center font-bold text-slate-800 dark:text-slate-200">${r.rank ? '#' + r.rank : '—'}</td>
+            <td class="py-3 px-3 text-center">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${gradeCls}">${r.grade}</span>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap no-print space-x-1.5">
+              <button type="button" data-action="open-marksheet" data-id="${r.student.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Card</button>
+              <button type="button" data-action="wa-student" data-id="${r.student.id}" class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 px-2.5 py-1 rounded-xl transition">WhatsApp</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* ================= TAB 4: OFFICIAL MARKSHEET ================= */
+    function buildMarksheetHtml(result, forBatchPrint = false) {
+      const s = result.student;
+      const meta = getExamMeta();
+      const passMark = getPassMarkForExam();
+      const subjects = getActiveSubjects();
+      const statusText = result.status === 'PASS'
+        ? (result.grade === 'Distinction' ? 'PASSED WITH DISTINCTION' : `PASSED (${result.grade.toUpperCase()})`)
+        : result.status === 'ATKT' ? 'ALLOWED TO KEEP TERM (ATKT)' : 'FAIL';
+
+      const statusBadge = result.status === 'PASS'
+        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+        : result.status === 'ATKT'
+          ? 'bg-amber-50 text-amber-800 border-amber-300'
+          : 'bg-rose-50 text-rose-800 border-rose-300';
+
+      return `
+        <div class="bg-white text-slate-900 rounded-3xl border-2 border-slate-800 shadow-paper p-6 sm:p-8 print-card tabular-nums ${forBatchPrint ? 'page-break mb-6' : ''}">
+          <!-- Official Letterhead -->
+          <div class="text-center border-b-2 border-slate-800 pb-4">
+            <p class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-indigo-700">${escapeHtml(state.settings.sanstha)}</p>
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight mt-0.5">${escapeHtml(state.settings.college)}</h2>
+            <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(state.settings.address)}</p>
+            <div class="inline-block mt-3 px-4 py-1 rounded-full bg-slate-900 text-white text-xs font-bold uppercase tracking-wider">
+              Statement of Marks &mdash; ${escapeHtml(meta.label)} (${escapeHtml(state.settings.academicYear)})
+            </div>
+          </div>
+
+          <!-- Student Metadata -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 py-4 text-xs sm:text-sm border-b border-slate-200">
+            <div class="col-span-2">
+              <span class="text-slate-500 text-[11px] uppercase tracking-wider font-semibold block">Student Name</span>
+              <span class="font-display font-bold text-slate-950 text-sm sm:text-base">${escapeHtml(s.name)}</span>
+            </div>
+            <div>
+              <span class="text-slate-500 text-[11px] uppercase tracking-wider font-semibold block">Roll / GR No.</span>
+              <span class="font-bold text-slate-900">${s.roll} / ${escapeHtml(s.gr || '—')}</span>
+            </div>
+            <div>
+              <span class="text-slate-500 text-[11px] uppercase tracking-wider font-semibold block">Class &amp; Div</span>
+              <span class="font-bold text-slate-900">${escapeHtml(state.settings.className)} (${escapeHtml(state.settings.division)})</span>
+            </div>
+          </div>
+
+          <!-- Subject Marks Table -->
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800">
+                  <th class="border border-slate-300 py-2.5 px-3 text-left">Code</th>
+                  <th class="border border-slate-300 py-2.5 px-3 text-left">Subject Name</th>
+                  <th class="border border-slate-300 py-2.5 px-2 text-center">Max</th>
+                  <th class="border border-slate-300 py-2.5 px-2 text-center">Pass</th>
+                  <th class="border border-slate-300 py-2.5 px-2 text-center">Obtained</th>
+                  <th class="border border-slate-300 py-2.5 px-3 text-center">Remarks</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${subjects.map(sub => {
+                  const sc = result.subjectScores[sub.id];
+                  const remark = sc.isAb ? 'ABSENT' : sc.isPass ? 'PASS' : 'FAIL';
+                  return `
+                    <tr>
+                      <td class="border border-slate-300 py-2 px-3 text-slate-600 font-medium">${escapeHtml(sub.code || '-')}</td>
+                      <td class="border border-slate-300 py-2 px-3 font-semibold text-slate-900">${escapeHtml(sub.name)}</td>
+                      <td class="border border-slate-300 py-2 px-2 text-center">${meta.maxPerSub}</td>
+                      <td class="border border-slate-300 py-2 px-2 text-center text-slate-600">${passMark}</td>
+                      <td class="border border-slate-300 py-2 px-2 text-center font-bold ${!sc.isPass ? 'text-rose-600 bg-rose-50/70' : 'text-slate-900'}">${sc.raw}</td>
+                      <td class="border border-slate-300 py-2 px-3 text-center text-xs font-bold ${sc.isPass ? 'text-emerald-700' : 'text-rose-600'}">${remark}</td>
+                    </tr>
+                  `;
+                }).join('')}
+                <tr class="bg-slate-100/80 font-bold">
+                  <td colspan="2" class="border border-slate-300 py-2.5 px-3 text-right uppercase text-xs tracking-wider">Grand Total</td>
+                  <td class="border border-slate-300 py-2.5 px-2 text-center">${result.totalMax}</td>
+                  <td class="border border-slate-300 py-2.5 px-2 text-center">—</td>
+                  <td class="border border-slate-300 py-2.5 px-2 text-center text-indigo-900 text-base">${result.totalObtained}</td>
+                  <td class="border border-slate-300 py-2.5 px-3 text-center text-indigo-800">${result.percentage.toFixed(2)}%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Co-Scholastic & Summary Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-xs">
+            <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
+              <span class="text-slate-500 block">EVS / HPE Grade</span>
+              <span class="font-bold text-slate-900 text-sm">${escapeHtml(s.evs || 'A')} / ${escapeHtml(s.hpe || 'A')}</span>
+            </div>
+            <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
+              <span class="text-slate-500 block">Attendance</span>
+              <span class="font-bold text-slate-900 text-sm">${s.attendance != null ? s.attendance + '%' : '—'}</span>
+            </div>
+            <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
+              <span class="text-slate-500 block">Class Rank</span>
+              <span class="font-bold text-indigo-800 text-sm">${result.rank ? 'Rank #' + result.rank : '—'}</span>
+            </div>
+            <div class="border rounded-2xl p-3 ${statusBadge}">
+              <span class="opacity-80 block">Final Result</span>
+              <span class="font-extrabold text-xs sm:text-sm">${statusText}</span>
+            </div>
+          </div>
+
+          <!-- Signatures -->
+          <div class="grid grid-cols-3 gap-6 text-center text-xs font-semibold text-slate-700 mt-10 pt-4">
+            <div><div class="border-t border-slate-500 pt-1.5">${escapeHtml(state.settings.teacher || 'Class Teacher')}</div></div>
+            <div><div class="border-t border-slate-500 pt-1.5">Exam Coordinator</div></div>
+            <div><div class="border-t border-slate-500 pt-1.5">${escapeHtml(state.settings.principal || 'Principal')}</div></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarksheet(results) {
+      const sel = document.getElementById('marksheetStudentSelect');
+      const sorted = [...results].sort((a, b) => a.student.roll - b.student.roll);
+      sel.innerHTML = sorted.map(r =>
+        `<option value="${r.student.id}">Roll ${r.student.roll} — ${escapeHtml(r.student.name)} (${r.percentage.toFixed(1)}%)</option>`
+      ).join('');
+
+      if (!sorted.some(r => r.student.id === state.selectedMarksheetId) && sorted.length > 0) {
+        state.selectedMarksheetId = sorted[0].student.id;
+      }
+      sel.value = state.selectedMarksheetId;
+
+      const current = sorted.find(r => r.student.id === state.selectedMarksheetId);
+      const container = document.getElementById('marksheetPreviewContainer');
+      if (!current) {
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-10 text-center text-slate-400 text-sm">Add students to generate marksheets.</div>`;
+        return;
+      }
+      container.innerHTML = buildMarksheetHtml(current, false);
+    }
+
+    /* ================= WHATSAPP & COPY HELPERS ================= */
+    function buildResultMessage(result) {
+      const s = result.student;
+      const meta = getExamMeta();
+      const subjects = getActiveSubjects();
+      return [
+        `*${state.settings.sanstha}*`,
+        `*${state.settings.college}*`,
+        `Result: ${meta.label} (${state.settings.academicYear})`,
+        `Class: ${state.settings.className} (${state.settings.division})`,
+        `Student: *${s.name}* (Roll No. ${s.roll})`,
+        `--------------------------------`,
+        ...subjects.map(sub => {
+          const sc = result.subjectScores[sub.id];
+          return `• ${sub.name}: ${sc.raw}/${meta.maxPerSub} ${sc.isPass ? '✅' : '❌'}`;
+        }),
+        `--------------------------------`,
+        `Total: *${result.totalObtained}/${result.totalMax}* (${result.percentage.toFixed(2)}%)`,
+        `Result: *${result.status}* (${result.grade})${result.rank ? ` | Rank #${result.rank}` : ''}`,
+        `EVS: ${s.evs || 'A'} | HPE: ${s.hpe || 'A'}`
+      ].join('\n');
+    }
+
+    function sendWhatsAppResult(studentId) {
+      const results = computeAllResults();
+      const r = results.find(item => item.student.id === studentId);
+      if (!r) return;
+      const msg = buildResultMessage(r);
+      const rawPhone = (r.student.fatherPhone || r.student.motherPhone || '').replace(/\D/g, '');
+      const phone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone;
+      const url = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast(`Opened WhatsApp for ${r.student.name}`, 'success');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg, 'success'))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Could not copy automatically', 'error');
+      }
+      ta.remove();
+    }
+
+    /* ================= TAB 5: SETTINGS & STUDENTS ================= */
+    function renderSettings() {
+      document.getElementById('setSanstha').value = state.settings.sanstha;
+      document.getElementById('setCollege').value = state.settings.college;
+      document.getElementById('setAddress').value = state.settings.address;
+      document.getElementById('setClassName').value = state.settings.className;
+      document.getElementById('setDivision').value = state.settings.division;
+      document.getElementById('setAcademicYear').value = state.settings.academicYear;
+      document.getElementById('setPassPercent').value = state.settings.passPercent;
+      document.getElementById('setTeacher').value = state.settings.teacher;
+      document.getElementById('setPrincipal').value = state.settings.principal;
+
+      document.getElementById('subjectsConfigList').innerHTML = state.subjects.map((sub, idx) => `
+        <div class="flex items-center gap-2 p-2.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+          <input type="checkbox" ${sub.active ? 'checked' : ''} data-sub-toggle="${idx}" class="w-4 h-4 accent-brand-600 cursor-pointer" title="Enable/Disable Subject" />
+          <input type="text" value="${escapeHtml(sub.code || '')}" data-sub-code="${idx}" class="w-14 px-2 py-1 text-xs border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-center" placeholder="Code" />
+          <input type="text" value="${escapeHtml(sub.name)}" data-sub-name="${idx}" class="flex-1 px-2.5 py-1 text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+          <button type="button" data-sub-delete="${idx}" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-xl transition" title="Remove Subject">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      document.getElementById('studentCountBadge').textContent = state.students.length;
+      const sorted = [...state.students].sort((a, b) => a.roll - b.roll);
+      document.getElementById('studentDirectoryBody').innerHTML = sorted.map(s => `
+        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+          <td class="py-3 px-5 font-bold text-slate-600 dark:text-slate-400">${s.roll}</td>
+          <td class="py-3 px-3 text-slate-500 dark:text-slate-400">${escapeHtml(s.gr || '—')}</td>
+          <td class="py-3 px-3 font-semibold text-slate-900 dark:text-white">${escapeHtml(s.name)}</td>
+          <td class="py-3 px-3 text-xs text-slate-600 dark:text-slate-400">
+            ${s.fatherPhone ? `F: ${escapeHtml(s.fatherPhone)}` : ''}${s.fatherPhone && s.motherPhone ? ' &middot; ' : ''}${s.motherPhone ? `M: ${escapeHtml(s.motherPhone)}` : (!s.fatherPhone ? '—' : '')}
+          </td>
+          <td class="py-3 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(s.evs || 'A')} / ${escapeHtml(s.hpe || 'A')}</td>
+          <td class="py-3 px-5 text-right whitespace-nowrap space-x-2.5">
+            <button type="button" data-action="edit-student" data-id="${s.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Edit</button>
+            <button type="button" data-action="delete-student" data-id="${s.id}" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    /* ================= CSV EXPORT & APPS SCRIPT ================= */
+    function exportResultsCsv() {
+      const results = computeAllResults().sort((a, b) => a.student.roll - b.student.roll);
+      const subjects = getActiveSubjects();
+      const meta = getExamMeta();
+      const headers = ['Roll No', 'GR No', 'Student Name', ...subjects.map(s => `${s.name} (/${meta.maxPerSub})`), 'Total', 'Max Marks', 'Percentage', 'Rank', 'Grade', 'Status', 'EVS', 'HPE'];
+      const rows = results.map(r => [
+        r.student.roll, r.student.gr || '', r.student.name,
+        ...subjects.map(s => r.subjectScores[s.id].raw),
+        r.totalObtained, r.totalMax, r.percentage.toFixed(2), r.rank || '', r.grade, r.status,
+        r.student.evs || 'A', r.student.hpe || 'A'
+      ]);
+
+      const csv = [headers, ...rows]
+        .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `SSJC_${state.settings.className.replace(/\s+/g, '_')}_${meta.short}_Result.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported CSV result sheet', 'success');
+    }
+
+    function getAppsScriptTemplate() {
+      return `// Google Apps Script (Code.gs) for Shri Sadguru Junior College Result App
+// 1. Open a Google Sheet -> Extensions -> Apps Script -> Paste this code -> Deploy as Web App (Anyone).
+function doPost(e) {
+  var data = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheetName = (data.examLabel || 'Results') + ' - ' + (data.className || 'Class');
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  sheet.clear();
+  sheet.appendRow(data.headers);
+  data.rows.forEach(function(r) { sheet.appendRow(r); });
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', count: data.rows.length }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+    }
+
+    /* ================= MASTER RENDER ================= */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderAll() {
+      renderHeader();
+      const results = computeAllResults();
+      if (state.activeTab === 'dashboard') renderDashboard(results);
+      else if (state.activeTab === 'marks') renderMarksEntry(results);
+      else if (state.activeTab === 'merit') renderMeritRegister(results);
+      else if (state.activeTab === 'marksheet') renderMarksheet(results);
+      else if (state.activeTab === 'settings') renderSettings();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    /* ================= EVENT LISTENERS ================= */
+    function openStudentModal(studentId = null) {
+      const form = document.getElementById('studentForm');
+      form.reset();
+      if (studentId) {
+        const s = state.students.find(st => st.id === studentId);
+        if (!s) return;
+        document.getElementById('studentModalTitle').textContent = 'Edit Student';
+        document.getElementById('editStudentId').value = s.id;
+        document.getElementById('stuRoll').value = s.roll;
+        document.getElementById('stuGr').value = s.gr || '';
+        document.getElementById('stuName').value = s.name;
+        document.getElementById('stuFatherPhone').value = s.fatherPhone || '';
+        document.getElementById('stuMotherPhone').value = s.motherPhone || '';
+        document.getElementById('stuEvs').value = s.evs || 'A';
+        document.getElementById('stuHpe').value = s.hpe || 'A';
+        document.getElementById('stuAttendance').value = s.attendance ?? 85;
+      } else {
+        document.getElementById('studentModalTitle').textContent = 'Add New Student';
+        document.getElementById('editStudentId').value = '';
+        const nextRoll = state.students.reduce((m, s) => Math.max(m, Number(s.roll) || 0), 0) + 1;
+        document.getElementById('stuRoll').value = nextRoll;
+        document.getElementById('stuGr').value = `26-${100 + nextRoll}`;
+      }
+      const modal = document.getElementById('studentModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Theme toggle
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        renderAll();
+      });
+
+      // Tab navigation
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Exam selector + quick pills
+      const setExam = (examId) => {
+        state.activeExam = examId;
+        saveState();
+        renderAll();
+        showToast(`Switched to ${getExamMeta().label}`, 'info');
+      };
+      document.getElementById('examSelector').addEventListener('change', (e) => setExam(e.target.value));
+      document.querySelectorAll('.exam-pill').forEach(btn => {
+        btn.addEventListener('click', () => setExam(btn.dataset.examPill));
+      });
+
+      // Quick actions
+      document.getElementById('btnQuickAddStudent').addEventListener('click', () => openStudentModal(null));
+      document.getElementById('btnAddStudentSettings').addEventListener('click', () => openStudentModal(null));
+      document.getElementById('btnViewFullMerit').addEventListener('click', () => switchTab('merit'));
+
+      // Sync modal
+      document.getElementById('btnSyncModal').addEventListener('click', () => {
+        document.getElementById('gasUrlInput').value = state.gasUrl || '';
+        const m = document.getElementById('syncModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+
+      document.querySelectorAll('.close-modal').forEach(btn => btn.addEventListener('click', closeAllModals));
+      document.getElementById('btnConfirmCancel').addEventListener('click', closeAllModals);
+      document.getElementById('btnConfirmOk').addEventListener('click', () => {
+        const fn = pendingConfirmAction;
+        closeAllModals();
+        if (typeof fn === 'function') fn();
+      });
+
+      // Student form submit
+      document.getElementById('studentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editStudentId').value;
+        const payload = {
+          roll: Number(document.getElementById('stuRoll').value) || 1,
+          gr: document.getElementById('stuGr').value.trim(),
+          name: document.getElementById('stuName').value.trim(),
+          fatherPhone: document.getElementById('stuFatherPhone').value.trim(),
+          motherPhone: document.getElementById('stuMotherPhone').value.trim(),
+          evs: document.getElementById('stuEvs').value,
+          hpe: document.getElementById('stuHpe').value,
+          attendance: Number(document.getElementById('stuAttendance').value) || 0
+        };
+        if (!payload.name) return;
+
+        if (editId) {
+          const idx = state.students.findIndex(s => s.id === editId);
+          if (idx !== -1) state.students[idx] = { ...state.students[idx], ...payload };
+          showToast('Student updated', 'success');
+        } else {
+          state.students.push({
+            id: 's_' + Date.now(),
+            ...payload,
+            marks: { ut1: {}, term1: {}, ut2: {}, annual: {} }
+          });
+          showToast(`Added ${payload.name}`, 'success');
+        }
+        saveState();
+        closeAllModals();
+        renderAll();
+      });
+
+      // Marks search & filter
+      document.getElementById('marksSearchInput').addEventListener('input', () => renderMarksEntry(computeAllResults()));
+      document.getElementById('marksStatusFilter').addEventListener('change', () => renderMarksEntry(computeAllResults()));
+      document.getElementById('btnExportMarksCsv').addEventListener('click', exportResultsCsv);
+      document.getElementById('btnExportRegisterCsv').addEventListener('click', exportResultsCsv);
+
+      document.getElementById('marksTableBody').addEventListener('change', (e) => {
+        if (e.target.classList.contains('mark-input')) handleMarkInputChange(e.target);
+      });
+
+      // Merit filters & print
+      document.getElementById('meritSortSelect').addEventListener('change', () => renderMeritRegister(computeAllResults()));
+      document.getElementById('meritGradeFilter').addEventListener('change', () => renderMeritRegister(computeAllResults()));
+      document.getElementById('btnPrintRegister').addEventListener('click', () => window.print());
+
+      // Marksheet controls
+      document.getElementById('marksheetStudentSelect').addEventListener('change', (e) => {
+        state.selectedMarksheetId = e.target.value;
+        saveState();
+        renderMarksheet(computeAllResults());
+      });
+
+      document.getElementById('btnPrevMarksheet').addEventListener('click', () => {
+        const sorted = [...state.students].sort((a, b) => a.roll - b.roll);
+        const idx = sorted.findIndex(s => s.id === state.selectedMarksheetId);
+        if (idx > 0) {
+          state.selectedMarksheetId = sorted[idx - 1].id;
+          renderMarksheet(computeAllResults());
+        }
+      });
+
+      document.getElementById('btnNextMarksheet').addEventListener('click', () => {
+        const sorted = [...state.students].sort((a, b) => a.roll - b.roll);
+        const idx = sorted.findIndex(s => s.id === state.selectedMarksheetId);
+        if (idx !== -1 && idx < sorted.length - 1) {
+          state.selectedMarksheetId = sorted[idx + 1].id;
+          renderMarksheet(computeAllResults());
+        }
+      });
+
+      document.getElementById('btnWhatsappMarksheet').addEventListener('click', () => {
+        if (state.selectedMarksheetId) sendWhatsAppResult(state.selectedMarksheetId);
+      });
+
+      document.getElementById('btnCopyMarksheetText').addEventListener('click', () => {
+        const r = computeAllResults().find(item => item.student.id === state.selectedMarksheetId);
+        if (r) copyTextToClipboard(buildResultMessage(r), 'Result summary copied!');
+      });
+
+      document.getElementById('btnPrintSingleMarksheet').addEventListener('click', () => window.print());
+
+      document.getElementById('btnPrintAllMarksheets').addEventListener('click', () => {
+        const results = computeAllResults().sort((a, b) => a.student.roll - b.student.roll);
+        const batchEl = document.getElementById('printBatchContainer');
+        const shellEl = document.getElementById('mainAppShell');
+        batchEl.innerHTML = results.map(r => buildMarksheetHtml(r, true)).join('');
+        shellEl.classList.add('printing-batch');
+        window.print();
+        setTimeout(() => {
+          shellEl.classList.remove('printing-batch');
+          batchEl.innerHTML = '';
+        }, 500);
+      });
+
+      // Delegated row actions
+      document.body.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === 'open-marksheet') {
+          state.selectedMarksheetId = id;
+          switchTab('marksheet');
+        } else if (action === 'wa-student') {
+          sendWhatsAppResult(id);
+        } else if (action === 'edit-student') {
+          openStudentModal(id);
+        } else if (action === 'delete-student') {
+          const st = state.students.find(s => s.id === id);
+          if (!st) return;
+          openConfirm('Delete Student', `Remove ${st.name} (Roll ${st.roll}) and all their marks?`, () => {
+            state.students = state.students.filter(s => s.id !== id);
+            saveState();
+            renderAll();
+            showToast('Student removed', 'info');
+          });
+        }
+      });
+
+      // Settings save
+      document.getElementById('btnSaveSettings').addEventListener('click', () => {
+        state.settings.sanstha = document.getElementById('setSanstha').value.trim() || state.settings.sanstha;
+        state.settings.college = document.getElementById('setCollege').value.trim() || state.settings.college;
+        state.settings.address = document.getElementById('setAddress').value.trim();
+        state.settings.className = document.getElementById('setClassName').value.trim() || '11th Science';
+        state.settings.division = document.getElementById('setDivision').value.trim() || 'Div A';
+        state.settings.academicYear = document.getElementById('setAcademicYear').value.trim() || '2026-27';
+        state.settings.passPercent = Math.min(50, Math.max(20, Number(document.getElementById('setPassPercent').value) || 35));
+        state.settings.teacher = document.getElementById('setTeacher').value.trim();
+        state.settings.principal = document.getElementById('setPrincipal').value.trim();
+        saveState();
+        renderAll();
+        showToast('College settings saved', 'success');
+      });
+
+      // Subject config listeners
+      document.getElementById('btnAddSubject').addEventListener('click', () => {
+        state.subjects.push({
+          id: 'sub_' + Date.now(),
+          name: 'New Subject',
+          code: String(60 + state.subjects.length),
+          active: true
+        });
+        saveState();
+        renderSettings();
+        showToast('Subject added — edit its name below', 'info');
+      });
+
+      document.getElementById('subjectsConfigList').addEventListener('change', (e) => {
+        if (e.target.dataset.subToggle !== undefined) {
+          state.subjects[Number(e.target.dataset.subToggle)].active = e.target.checked;
+          saveState();
+        } else if (e.target.dataset.subName !== undefined) {
+          state.subjects[Number(e.target.dataset.subName)].name = e.target.value.trim() || 'Subject';
+          saveState();
+        } else if (e.target.dataset.subCode !== undefined) {
+          state.subjects[Number(e.target.dataset.subCode)].code = e.target.value.trim();
+          saveState();
+        }
+      });
+
+      document.getElementById('subjectsConfigList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-sub-delete]');
+        if (!delBtn) return;
+        const idx = Number(delBtn.dataset.subDelete);
+        if (state.subjects.length <= 1) {
+          showToast('At least one subject is required', 'error');
+          return;
+        }
+        state.subjects.splice(idx, 1);
+        saveState();
+        renderSettings();
+        showToast('Subject removed', 'info');
+      });
+
+      // CSV Student Import
+      document.getElementById('csvImportInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const lines = String(ev.target.result || '').split(/\r?\n/).filter(l => l.trim());
+          let added = 0;
+          lines.slice(1).forEach((line, idx) => {
+            const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+            if (!cols[1] && !cols[0]) return;
+            const roll = Number(cols[0]) || (state.students.length + added + 1);
+            const name = cols[1] || cols[0];
+            state.students.push({
+              id: 'csv_' + Date.now() + '_' + idx,
+              roll,
+              gr: cols[2] || `26-${100 + roll}`,
+              name,
+              fatherPhone: cols[3] || '',
+              motherPhone: cols[4] || '',
+              evs: 'A',
+              hpe: 'A',
+              attendance: 85,
+              marks: { ut1: {}, term1: {}, ut2: {}, annual: {} }
+            });
+            added++;
+          });
+          saveState();
+          renderAll();
+          showToast(`Imported ${added} students from CSV`, 'success');
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Reset Demo Data
+      document.getElementById('btnResetDemoData').addEventListener('click', () => {
+        openConfirm('Reset Sample Data', 'Restore the default 12 Class 11th Science students and sample marks?', () => {
+          const currentTheme = state.theme;
+          state = createDefaultState();
+          state.theme = currentTheme;
+          saveState();
+          renderAll();
+          showToast('Sample class restored', 'info');
+        });
+      });
+
+      // Backup & Restore JSON
+      document.getElementById('btnDownloadBackup').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `SSJC_Result_Backup_${state.settings.academicYear}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('JSON backup downloaded', 'success');
+      });
+
+      document.getElementById('jsonRestoreInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ''));
+            if (!Array.isArray(parsed.students) || !parsed.settings) throw new Error('Invalid backup');
+            state = { theme: state.theme, ...parsed };
+            saveState();
+            closeAllModals();
+            renderAll();
+            showToast('Backup restored successfully', 'success');
+          } catch (err) {
+            showToast('Invalid JSON backup file', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Google Apps Script Sync
+      document.getElementById('btnSaveGasUrl').addEventListener('click', () => {
+        state.gasUrl = document.getElementById('gasUrlInput').value.trim();
+        saveState();
+        showToast('Apps Script URL saved', 'success');
+      });
+
+      document.getElementById('btnCopyGasCode').addEventListener('click', () => {
+        copyTextToClipboard(getAppsScriptTemplate(), 'Apps Script Code.gs copied!');
+      });
+
+      document.getElementById('btnPushToSheets').addEventListener('click', async () => {
+        const url = (document.getElementById('gasUrlInput').value || state.gasUrl || '').trim();
+        if (!url || !url.startsWith('https://')) {
+          showToast('Enter a valid https:// Apps Script Web App URL first', 'error');
+          return;
+        }
+        const results = computeAllResults().sort((a, b) => a.student.roll - b.student.roll);
+        const subjects = getActiveSubjects();
+        const meta = getExamMeta();
+        const payload = {
+          examLabel: meta.label,
+          className: `${state.settings.className} ${state.settings.division}`,
+          headers: ['Roll', 'Name', ...subjects.map(s => s.name), 'Total', '%', 'Rank', 'Status'],
+          rows: results.map(r => [
+            r.student.roll, r.student.name,
+            ...subjects.map(s => r.subjectScores[s.id].raw),
+            r.totalObtained, r.percentage, r.rank || '-', r.status
+          ])
+        };
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          showToast('Sync request sent to Google Sheets!', 'success');
+        } catch (err) {
+          showToast('Sync failed — verify URL or use CSV export', 'error');
+        }
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
