@@ -169,11 +169,9 @@
               <i data-lucide="calendar-check-2" class="w-3.5 h-3.5 text-brand-600 dark:text-brand-400 mr-1.5 shrink-0"></i>
               <label for="examSelector" class="sr-only">Active Exam</label>
               <select id="examSelector" class="bg-transparent text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none cursor-pointer pr-1">
-                <option value="ut1" class="text-slate-900">Unit Test 1 (25M)</option>
-                <option value="term1" class="text-slate-900">First Term (50M)</option>
-                <option value="ut2" class="text-slate-900">Unit Test 2 (25M)</option>
-                <option value="annual" class="text-slate-900">Annual Exam (100M)</option>
-                <option value="combined" class="text-slate-900">Final Combined (MSBSHSE)</option>
+                <option value="sem1" class="text-slate-900">First Semester A (75M)</option>
+                <option value="sem2" class="text-slate-900">Second Semester B (125M)</option>
+                <option value="combined" class="text-slate-900">Final Combined (A+B)/2 (100M)</option>
               </select>
             </div>
 
@@ -221,11 +219,9 @@
 
           <!-- Quick Exam Segmented Pills (Desktop) -->
           <div class="hidden xl:inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/80 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60" id="examPillBar">
-            <button type="button" data-exam-pill="ut1" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">UT-1</button>
-            <button type="button" data-exam-pill="term1" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">Term-1</button>
-            <button type="button" data-exam-pill="ut2" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">UT-2</button>
-            <button type="button" data-exam-pill="annual" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">Annual</button>
-            <button type="button" data-exam-pill="combined" class="exam-pill px-2.5 py-1 rounded-xl text-xs font-semibold transition">Combined</button>
+            <button type="button" data-exam-pill="sem1" class="exam-pill px-3 py-1 rounded-xl text-xs font-semibold transition">Sem-1 (75M)</button>
+            <button type="button" data-exam-pill="sem2" class="exam-pill px-3 py-1 rounded-xl text-xs font-semibold transition">Sem-2 (125M)</button>
+            <button type="button" data-exam-pill="combined" class="exam-pill px-3 py-1 rounded-xl text-xs font-semibold transition">Combined (A+B)/2</button>
           </div>
         </div>
       </div>
@@ -351,9 +347,9 @@
           <div id="combinedReadonlyBanner" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 px-4 py-3 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
             <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
             <span>
-              <strong>MSBSHSE Class 11th Combined Formula Active:</strong> Each subject score is automatically aggregated as
-              <code class="bg-amber-100 dark:bg-amber-500/20 px-1.5 py-0.5 rounded font-semibold">(UT1 [25] + First Term [50] + UT2 [25] + Annual [100]) ÷ 2 = 100</code>.
-              Switch to an individual exam above to edit raw marks.
+              <strong>Semester Combined Formula Active:</strong> Each subject score is calculated as
+              <code class="bg-amber-100 dark:bg-amber-500/20 px-1.5 py-0.5 rounded font-semibold">First Semester A (75) + Second Semester B (125) = A+B (200) → (A+B)/2 = 100</code>.
+              Switch to Sem-1 or Sem-2 above to edit raw marks.
             </span>
           </div>
         </div>
@@ -559,7 +555,7 @@
           <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Student Directory <span class="ml-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" id="studentCountBadge">0</span></h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Manage roll numbers, GR numbers, parent WhatsApp contacts, and co-scholastic grades.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Manage roll numbers, GR numbers, parent mobile numbers, and HPE grades.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <label class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100/70 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 cursor-pointer transition">
@@ -589,8 +585,8 @@
                   <th class="py-3 px-5">Roll</th>
                   <th class="py-3 px-3">GR No.</th>
                   <th class="py-3 px-3">Student Name</th>
-                  <th class="py-3 px-3">Parent WhatsApp</th>
-                  <th class="py-3 px-3">EVS / HPE</th>
+                  <th class="py-3 px-3">Parent Mobile</th>
+                  <th class="py-3 px-3">HPE Grade</th>
                   <th class="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
@@ -638,23 +634,11 @@
             <input id="stuMotherPhone" type="tel" placeholder="10-digit mobile" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
           </div>
         </div>
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">EVS Grade</label>
-            <select id="stuEvs" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none">
-              <option value="A">A</option><option value="B">B</option><option value="C">C</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">HPE Grade</label>
-            <select id="stuHpe" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none">
-              <option value="A">A</option><option value="B">B</option><option value="C">C</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Attendance %</label>
-            <input id="stuAttendance" type="number" min="0" max="100" value="88" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none" />
-          </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">HPE Grade</label>
+          <select id="stuHpe" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none">
+            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+          </select>
         </div>
         <div class="pt-2 flex items-center justify-end gap-2">
           <button type="button" class="close-modal px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Cancel</button>
@@ -786,18 +770,16 @@
     const STORAGE_KEY = 'ssjc_result_app_v1';
 
     const EXAM_META = {
-      ut1:      { id: 'ut1',      label: 'Unit Test 1',            short: 'UT-1',     maxPerSub: 25,  isCombined: false },
-      term1:    { id: 'term1',    label: 'First Term Exam',        short: 'Term-1',   maxPerSub: 50,  isCombined: false },
-      ut2:      { id: 'ut2',      label: 'Unit Test 2',            short: 'UT-2',     maxPerSub: 25,  isCombined: false },
-      annual:   { id: 'annual',   label: 'Annual Examination',     short: 'Annual',   maxPerSub: 100, isCombined: false },
-      combined: { id: 'combined', label: 'Final Combined Result',  short: 'Combined', maxPerSub: 100, isCombined: true  }
+      sem1:     { id: 'sem1',     label: 'First Semester (A)',      short: 'Sem-1',    maxPerSub: 75,  isCombined: false },
+      sem2:     { id: 'sem2',     label: 'Second Semester (B)',     short: 'Sem-2',    maxPerSub: 125, isCombined: false },
+      combined: { id: 'combined', label: 'Final Combined (A+B)/2',  short: 'Combined', maxPerSub: 100, isCombined: true  }
     };
 
     function createDefaultState() {
       return {
         theme: 'light',
         activeTab: 'dashboard',
-        activeExam: 'annual',
+        activeExam: 'combined',
         selectedMarksheetId: 's1',
         gasUrl: '',
         settings: {
@@ -821,18 +803,18 @@
           { id: 'bio',  name: 'Biology',     code: '56', active: true }
         ],
         students: [
-          { id: 's1',  roll: 1,  gr: '26-101', name: 'Aarav Santosh Deshmukh',   fatherPhone: '9822110001', motherPhone: '9822110011', evs: 'A', hpe: 'A', attendance: 94, marks: { ut1: { eng:22, mar:23, phy:24, chem:23, math:25, bio:22 }, term1: { eng:44, mar:45, phy:47, chem:46, math:49, bio:45 }, ut2: { eng:23, mar:22, phy:24, chem:24, math:25, bio:23 }, annual: { eng:88, mar:90, phy:94, chem:91, math:97, bio:89 } } },
-          { id: 's2',  roll: 2,  gr: '26-102', name: 'Sakshi Rajesh Patil',      fatherPhone: '9822110002', motherPhone: '9822110012', evs: 'A', hpe: 'A', attendance: 92, marks: { ut1: { eng:24, mar:24, phy:22, chem:23, math:22, bio:24 }, term1: { eng:46, mar:47, phy:44, chem:45, math:43, bio:48 }, ut2: { eng:23, mar:24, phy:23, chem:23, math:22, bio:24 }, annual: { eng:92, mar:91, phy:87, chem:89, math:86, bio:95 } } },
-          { id: 's3',  roll: 3,  gr: '26-103', name: 'Omkar Pravin Shinde',      fatherPhone: '9822110003', motherPhone: '9822110013', evs: 'A', hpe: 'A', attendance: 85, marks: { ut1: { eng:18, mar:19, phy:20, chem:18, math:21, bio:17 }, term1: { eng:36, mar:38, phy:39, chem:35, math:41, bio:34 }, ut2: { eng:19, mar:20, phy:21, chem:19, math:22, bio:18 }, annual: { eng:74, mar:76, phy:78, chem:71, math:82, bio:70 } } },
-          { id: 's4',  roll: 4,  gr: '26-104', name: 'Vaishnavi Anil Kulkarni',  fatherPhone: '9822110004', motherPhone: '9822110014', evs: 'A', hpe: 'A', attendance: 96, marks: { ut1: { eng:23, mar:24, phy:23, chem:24, math:24, bio:23 }, term1: { eng:45, mar:46, phy:46, chem:47, math:48, bio:46 }, ut2: { eng:24, mar:23, phy:23, chem:24, math:24, bio:24 }, annual: { eng:90, mar:89, phy:91, chem:93, math:95, bio:92 } } },
-          { id: 's5',  roll: 5,  gr: '26-105', name: 'Rohit Deepak Pawar',       fatherPhone: '9822110005', motherPhone: '9822110015', evs: 'B', hpe: 'A', attendance: 79, marks: { ut1: { eng:14, mar:16, phy:13, chem:12, math:15, bio:14 }, term1: { eng:29, mar:32, phy:27, chem:25, math:30, bio:28 }, ut2: { eng:15, mar:17, phy:14, chem:13, math:16, bio:15 }, annual: { eng:58, mar:64, phy:54, chem:51, math:60, bio:57 } } },
-          { id: 's6',  roll: 6,  gr: '26-106', name: 'Pratiksha Sanjay Jadhav',  fatherPhone: '9822110006', motherPhone: '9822110016', evs: 'A', hpe: 'A', attendance: 89, marks: { ut1: { eng:20, mar:21, phy:19, chem:20, math:18, bio:22 }, term1: { eng:40, mar:42, phy:37, chem:39, math:36, bio:43 }, ut2: { eng:21, mar:22, phy:20, chem:21, math:19, bio:22 }, annual: { eng:81, mar:84, phy:75, chem:79, math:73, bio:86 } } },
-          { id: 's7',  roll: 7,  gr: '26-107', name: 'Vedant Mahesh Joshi',      fatherPhone: '9822110007', motherPhone: '9822110017', evs: 'B', hpe: 'B', attendance: 72, marks: { ut1: { eng:12, mar:14, phy:8,  chem:10, math:11, bio:12 }, term1: { eng:24, mar:28, phy:15, chem:20, math:22, bio:25 }, ut2: { eng:13, mar:15, phy:9,  chem:11, math:12, bio:13 }, annual: { eng:49, mar:56, phy:28, chem:41, math:45, bio:50 } } },
-          { id: 's8',  roll: 8,  gr: '26-108', name: 'Snehal Vijay Gaikwad',     fatherPhone: '9822110008', motherPhone: '9822110018', evs: 'A', hpe: 'A', attendance: 91, marks: { ut1: { eng:21, mar:22, phy:21, chem:22, math:20, bio:23 }, term1: { eng:42, mar:43, phy:41, chem:43, math:40, bio:45 }, ut2: { eng:22, mar:22, phy:22, chem:23, math:21, bio:23 }, annual: { eng:84, mar:85, phy:82, chem:86, math:80, bio:89 } } },
-          { id: 's9',  roll: 9,  gr: '26-109', name: 'Siddharth Ganesh Bhosale', fatherPhone: '9822110009', motherPhone: '9822110019', evs: 'B', hpe: 'A', attendance: 68, marks: { ut1: { eng:11, mar:13, phy:7,  chem:6,  math:8,  bio:10 }, term1: { eng:22, mar:26, phy:14, chem:13, math:15, bio:21 }, ut2: { eng:12, mar:13, phy:8,  chem:7,  math:9,  bio:11 }, annual: { eng:44, mar:52, phy:26, chem:24, math:30, bio:42 } } },
-          { id: 's10', roll: 10, gr: '26-110', name: 'Rutuja Prakash More',      fatherPhone: '9822110010', motherPhone: '9822110020', evs: 'A', hpe: 'A', attendance: 88, marks: { ut1: { eng:19, mar:20, phy:17, chem:18, math:16, bio:20 }, term1: { eng:38, mar:40, phy:34, chem:36, math:33, bio:40 }, ut2: { eng:20, mar:21, phy:18, chem:19, math:17, bio:21 }, annual: { eng:76, mar:79, phy:68, chem:72, math:66, bio:80 } } },
-          { id: 's11', roll: 11, gr: '26-111', name: 'Aditya Ramesh Chavan',     fatherPhone: '9822110021', motherPhone: '9822110031', evs: 'B', hpe: 'A', attendance: 81, marks: { ut1: { eng:15, mar:15, phy:16, chem:14, math:17, bio:13 }, term1: { eng:30, mar:31, phy:33, chem:29, math:35, bio:27 }, ut2: { eng:16, mar:16, phy:17, chem:15, math:18, bio:14 }, annual: { eng:61, mar:63, phy:66, chem:58, math:70, bio:54 } } },
-          { id: 's12', roll: 12, gr: '26-112', name: 'Tanvi Balasaheb Kale',     fatherPhone: '9822110022', motherPhone: '9822110032', evs: 'A', hpe: 'A', attendance: 93, marks: { ut1: { eng:22, mar:23, phy:20, chem:21, math:21, bio:23 }, term1: { eng:44, mar:45, phy:40, chem:42, math:42, bio:46 }, ut2: { eng:22, mar:23, phy:21, chem:22, math:22, bio:23 }, annual: { eng:87, mar:88, phy:81, chem:84, math:83, bio:91 } } }
+          { id: 's1',  roll: 1,  gr: '26-101', name: 'Aarav Santosh Deshmukh',   fatherPhone: '9822110001', motherPhone: '9822110011', hpe: 'A', marks: { sem1: { eng:66, mar:68, phy:71, chem:69, math:74, bio:67 }, sem2: { eng:111, mar:112, phy:118, chem:115, math:122, bio:112 } } },
+          { id: 's2',  roll: 2,  gr: '26-102', name: 'Sakshi Rajesh Patil',      fatherPhone: '9822110002', motherPhone: '9822110012', hpe: 'A', marks: { sem1: { eng:70, mar:71, phy:66, chem:68, math:65, bio:72 }, sem2: { eng:115, mar:115, phy:110, chem:112, math:108, bio:119 } } },
+          { id: 's3',  roll: 3,  gr: '26-103', name: 'Omkar Pravin Shinde',      fatherPhone: '9822110003', motherPhone: '9822110013', hpe: 'A', marks: { sem1: { eng:54, mar:57, phy:59, chem:53, math:62, bio:51 }, sem2: { eng:93,  mar:96,  phy:99,  chem:90,  math:104, bio:88  } } },
+          { id: 's4',  roll: 4,  gr: '26-104', name: 'Vaishnavi Anil Kulkarni',  fatherPhone: '9822110004', motherPhone: '9822110014', hpe: 'A', marks: { sem1: { eng:68, mar:70, phy:69, chem:71, math:72, bio:69 }, sem2: { eng:114, mar:112, phy:114, chem:117, math:119, bio:116 } } },
+          { id: 's5',  roll: 5,  gr: '26-105', name: 'Rohit Deepak Pawar',       fatherPhone: '9822110005', motherPhone: '9822110015', hpe: 'A', marks: { sem1: { eng:43, mar:48, phy:40, chem:37, math:45, bio:42 }, sem2: { eng:73,  mar:81,  phy:68,  chem:64,  math:76,  bio:72  } } },
+          { id: 's6',  roll: 6,  gr: '26-106', name: 'Pratiksha Sanjay Jadhav',  fatherPhone: '9822110006', motherPhone: '9822110016', hpe: 'A', marks: { sem1: { eng:60, mar:63, phy:56, chem:59, math:54, bio:65 }, sem2: { eng:102, mar:106, phy:95,  chem:100, math:92,  bio:108 } } },
+          { id: 's7',  roll: 7,  gr: '26-107', name: 'Vedant Mahesh Joshi',      fatherPhone: '9822110007', motherPhone: '9822110017', hpe: 'B', marks: { sem1: { eng:36, mar:42, phy:23, chem:30, math:33, bio:37 }, sem2: { eng:62,  mar:71,  phy:37,  chem:52,  math:57,  bio:63  } } },
+          { id: 's8',  roll: 8,  gr: '26-108', name: 'Snehal Vijay Gaikwad',     fatherPhone: '9822110008', motherPhone: '9822110018', hpe: 'A', marks: { sem1: { eng:63, mar:65, phy:62, chem:65, math:60, bio:68 }, sem2: { eng:106, mar:107, phy:104, chem:109, math:101, bio:112 } } },
+          { id: 's9',  roll: 9,  gr: '26-109', name: 'Siddharth Ganesh Bhosale', fatherPhone: '9822110009', motherPhone: '9822110019', hpe: 'A', marks: { sem1: { eng:33, mar:39, phy:21, chem:19, math:23, bio:31 }, sem2: { eng:56,  mar:65,  phy:34,  chem:31,  math:39,  bio:53  } } },
+          { id: 's10', roll: 10, gr: '26-110', name: 'Rutuja Prakash More',      fatherPhone: '9822110010', motherPhone: '9822110020', hpe: 'A', marks: { sem1: { eng:57, mar:60, phy:51, chem:54, math:49, bio:60 }, sem2: { eng:96,  mar:100, phy:86,  chem:91,  math:83,  bio:101 } } },
+          { id: 's11', roll: 11, gr: '26-111', name: 'Aditya Ramesh Chavan',     fatherPhone: '9822110021', motherPhone: '9822110031', hpe: 'A', marks: { sem1: { eng:45, mar:46, phy:49, chem:43, math:52, bio:40 }, sem2: { eng:77,  mar:79,  phy:83,  chem:73,  math:88,  bio:68  } } },
+          { id: 's12', roll: 12, gr: '26-112', name: 'Tanvi Balasaheb Kale',     fatherPhone: '9822110022', motherPhone: '9822110032', hpe: 'A', marks: { sem1: { eng:66, mar:68, phy:60, chem:63, math:63, bio:69 }, sem2: { eng:109, mar:111, phy:102, chem:106, math:105, bio:114 } } }
         ]
       };
     }
@@ -843,13 +825,40 @@
     let pendingConfirmAction = null;
     let pendingAttendanceImport = [];
 
+    function migrateStudentMarks(st) {
+      const m = st.marks || {};
+      if (!m.sem1 && (m.ut1 || m.term1)) {
+        m.sem1 = {};
+        const keys = new Set([...Object.keys(m.ut1 || {}), ...Object.keys(m.term1 || {})]);
+        keys.forEach(k => {
+          const a = m.ut1?.[k], b = m.term1?.[k];
+          if (a === 'AB' && b === 'AB') m.sem1[k] = 'AB';
+          else if (a !== undefined || b !== undefined) m.sem1[k] = (Number(a) || 0) + (Number(b) || 0);
+        });
+      }
+      if (!m.sem2 && (m.ut2 || m.annual)) {
+        m.sem2 = {};
+        const keys = new Set([...Object.keys(m.ut2 || {}), ...Object.keys(m.annual || {})]);
+        keys.forEach(k => {
+          const a = m.ut2?.[k], b = m.annual?.[k];
+          if (a === 'AB' && b === 'AB') m.sem2[k] = 'AB';
+          else if (a !== undefined || b !== undefined) m.sem2[k] = (Number(a) || 0) + (Number(b) || 0);
+        });
+      }
+      if (!m.sem1) m.sem1 = {};
+      if (!m.sem2) m.sem2 = {};
+      return { ...st, marks: m };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.subjects) && parsed.settings) {
-            return { theme: 'light', ...parsed };
+            const migratedStudents = parsed.students.map(migrateStudentMarks);
+            const activeExam = EXAM_META[parsed.activeExam] ? parsed.activeExam : 'combined';
+            return { theme: 'light', ...parsed, activeExam, students: migratedStudents };
           }
         }
       } catch (e) {}
@@ -909,7 +918,7 @@
     }
 
     function getExamMeta(examId = state.activeExam) {
-      return EXAM_META[examId] || EXAM_META.annual;
+      return EXAM_META[examId] || EXAM_META.combined;
     }
 
     function getPassMarkForExam(examId = state.activeExam) {
@@ -920,7 +929,7 @@
 
     function getStudentSubjectMark(student, subjectId, examId = state.activeExam) {
       if (examId === 'combined') {
-        const parts = ['ut1', 'term1', 'ut2', 'annual'];
+        const parts = ['sem1', 'sem2'];
         let sum = 0;
         let hasAny = false;
         let allAb = true;
@@ -1592,6 +1601,65 @@
 
           <!-- Subject Marks Table -->
           <div class="mt-4 overflow-x-auto">
+            ${meta.isCombined ? `
+            <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800">
+                  <th rowspan="3" class="border border-slate-300 py-2 px-2.5 text-left">Code</th>
+                  <th rowspan="3" class="border border-slate-300 py-2 px-3 text-left">Subject</th>
+                  <th class="border border-slate-300 py-1.5 px-2 text-center">First Semester</th>
+                  <th class="border border-slate-300 py-1.5 px-2 text-center">Second Semester</th>
+                  <th class="border border-slate-300 py-1.5 px-2 text-center">Total</th>
+                  <th class="border border-slate-300 py-1.5 px-2 text-center">Final</th>
+                  <th rowspan="3" class="border border-slate-300 py-2 px-2.5 text-center">Remarks</th>
+                </tr>
+                <tr class="bg-slate-50 text-slate-700 text-[11px]">
+                  <th class="border border-slate-300 py-1 px-2 text-center">A</th>
+                  <th class="border border-slate-300 py-1 px-2 text-center">B</th>
+                  <th class="border border-slate-300 py-1 px-2 text-center">A+B</th>
+                  <th class="border border-slate-300 py-1 px-2 text-center">(A+B) / 2</th>
+                </tr>
+                <tr class="bg-slate-100 text-slate-700 text-[11px]">
+                  <th class="border border-slate-300 py-1 px-2 text-center">75</th>
+                  <th class="border border-slate-300 py-1 px-2 text-center">125</th>
+                  <th class="border border-slate-300 py-1 px-2 text-center">200</th>
+                  <th class="border border-slate-300 py-1 px-2 text-center">100</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${subjects.map(sub => {
+                  const sc = result.subjectScores[sub.id];
+                  const aRaw = getStudentSubjectMark(s, sub.id, 'sem1');
+                  const bRaw = getStudentSubjectMark(s, sub.id, 'sem2');
+                  const aVal = aRaw === '' ? '—' : aRaw;
+                  const bVal = bRaw === '' ? '—' : bRaw;
+                  const abSum = (aRaw === '' && bRaw === '') ? '—'
+                    : (String(aRaw).toUpperCase() === 'AB' && String(bRaw).toUpperCase() === 'AB') ? 'AB'
+                    : ((Number(aRaw) || 0) + (Number(bRaw) || 0));
+                  const remark = sc.isAb ? 'ABSENT' : sc.isPass ? 'PASS' : 'FAIL';
+                  return `
+                    <tr>
+                      <td class="border border-slate-300 py-2 px-2.5 text-slate-600 font-medium">${escapeHtml(sub.code || '-')}</td>
+                      <td class="border border-slate-300 py-2 px-3 font-semibold text-slate-900">${escapeHtml(sub.name)}</td>
+                      <td class="border border-slate-300 py-2 px-2 text-center">${aVal}</td>
+                      <td class="border border-slate-300 py-2 px-2 text-center">${bVal}</td>
+                      <td class="border border-slate-300 py-2 px-2 text-center font-medium text-slate-700">${abSum}</td>
+                      <td class="border border-slate-300 py-2 px-2 text-center font-bold ${!sc.isPass ? 'text-rose-600 bg-rose-50/70' : 'text-slate-900'}">${sc.raw}</td>
+                      <td class="border border-slate-300 py-2 px-2.5 text-center text-xs font-bold ${sc.isPass ? 'text-emerald-700' : 'text-rose-600'}">${remark}</td>
+                    </tr>
+                  `;
+                }).join('')}
+                <tr class="bg-slate-100/80 font-bold">
+                  <td colspan="2" class="border border-slate-300 py-2.5 px-3 text-right uppercase text-xs tracking-wider">Grand Total</td>
+                  <td class="border border-slate-300 py-2.5 px-2 text-center">${subjects.reduce((acc, sub) => acc + (Number(getStudentSubjectMark(s, sub.id, 'sem1')) || 0), 0)}/${subjects.length * 75}</td>
+                  <td class="border border-slate-300 py-2.5 px-2 text-center">${subjects.reduce((acc, sub) => acc + (Number(getStudentSubjectMark(s, sub.id, 'sem2')) || 0), 0)}/${subjects.length * 125}</td>
+                  <td class="border border-slate-300 py-2.5 px-2 text-center">${subjects.reduce((acc, sub) => acc + (Number(getStudentSubjectMark(s, sub.id, 'sem1')) || 0) + (Number(getStudentSubjectMark(s, sub.id, 'sem2')) || 0), 0)}/${subjects.length * 200}</td>
+                  <td class="border border-slate-300 py-2.5 px-2 text-center text-indigo-900 text-base">${result.totalObtained}/${result.totalMax}</td>
+                  <td class="border border-slate-300 py-2.5 px-2.5 text-center text-indigo-800">${result.percentage.toFixed(2)}%</td>
+                </tr>
+              </tbody>
+            </table>
+            ` : `
             <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm">
               <thead>
                 <tr class="bg-slate-100 text-slate-800">
@@ -1627,17 +1695,18 @@
                 </tr>
               </tbody>
             </table>
+            `}
           </div>
 
-          <!-- Co-Scholastic & Summary Grid -->
+          <!-- Parent Contact, HPE & Summary Grid -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-xs">
-            <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
-              <span class="text-slate-500 block">EVS / HPE Grade</span>
-              <span class="font-bold text-slate-900 text-sm">${escapeHtml(s.evs || 'A')} / ${escapeHtml(s.hpe || 'A')}</span>
+            <div class="border border-slate-300 rounded-2xl p-3 bg-white flex flex-col justify-between min-h-[62px]">
+              <span class="text-slate-500 block">Parent's Mobile No.</span>
+              <div class="mt-4 border-b border-slate-400"></div>
             </div>
             <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
-              <span class="text-slate-500 block">Attendance</span>
-              <span class="font-bold text-slate-900 text-sm">${s.attendance != null ? s.attendance + '%' : '—'}</span>
+              <span class="text-slate-500 block">HPE Grade</span>
+              <span class="font-bold text-slate-900 text-sm">${escapeHtml(s.hpe || 'A')}</span>
             </div>
             <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
               <span class="text-slate-500 block">Class Rank</span>
@@ -1650,7 +1719,8 @@
           </div>
 
           <!-- Signatures -->
-          <div class="grid grid-cols-3 gap-6 text-center text-xs font-semibold text-slate-700 mt-10 pt-4">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center text-xs font-semibold text-slate-700 mt-10 pt-4">
+            <div><div class="border-t border-slate-500 pt-1.5">Parent's Signature</div></div>
             <div><div class="border-t border-slate-500 pt-1.5">${escapeHtml(state.settings.teacher || 'Class Teacher')}</div></div>
             <div><div class="border-t border-slate-500 pt-1.5">Exam Coordinator</div></div>
             <div><div class="border-t border-slate-500 pt-1.5">${escapeHtml(state.settings.principal || 'Principal')}</div></div>
@@ -1699,7 +1769,7 @@
         `--------------------------------`,
         `Total: *${result.totalObtained}/${result.totalMax}* (${result.percentage.toFixed(2)}%)`,
         `Result: *${result.status}* (${result.grade})${result.rank ? ` | Rank #${result.rank}` : ''}`,
-        `EVS: ${s.evs || 'A'} | HPE: ${s.hpe || 'A'}`
+        `HPE Grade: ${s.hpe || 'A'}`
       ].join('\n');
     }
 
@@ -1782,12 +1852,14 @@
       document.getElementById('studentDirectoryBody').innerHTML = sorted.map(s => `
         <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
           <td class="py-3 px-5 font-bold text-slate-600 dark:text-slate-400">${s.roll}</td>
-          <td class="py-3 px-3 text-slate-500 dark:text-slate-400">${escapeHtml(s.gr || '—')}</td>
+          <td class="py-2 px-3">
+            <input type="text" value="${escapeHtml(s.gr || '')}" data-gr-student="${s.id}" placeholder="Enter GR No." class="gr-input w-28 px-2.5 py-1 text-xs font-medium bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
+          </td>
           <td class="py-3 px-3 font-semibold text-slate-900 dark:text-white">${escapeHtml(s.name)}</td>
           <td class="py-3 px-3 text-xs text-slate-600 dark:text-slate-400">
             ${s.fatherPhone ? `F: ${escapeHtml(s.fatherPhone)}` : ''}${s.fatherPhone && s.motherPhone ? ' &middot; ' : ''}${s.motherPhone ? `M: ${escapeHtml(s.motherPhone)}` : (!s.fatherPhone ? '—' : '')}
           </td>
-          <td class="py-3 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(s.evs || 'A')} / ${escapeHtml(s.hpe || 'A')}</td>
+          <td class="py-3 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(s.hpe || 'A')}</td>
           <td class="py-3 px-5 text-right whitespace-nowrap space-x-2.5">
             <button type="button" data-action="edit-student" data-id="${s.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Edit</button>
             <button type="button" data-action="delete-student" data-id="${s.id}" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
@@ -1801,12 +1873,12 @@
       const results = computeAllResults().sort((a, b) => a.student.roll - b.student.roll);
       const subjects = getActiveSubjects();
       const meta = getExamMeta();
-      const headers = ['Roll No', 'GR No', 'Student Name', ...subjects.map(s => `${s.name} (/${meta.maxPerSub})`), 'Total', 'Max Marks', 'Percentage', 'Rank', 'Grade', 'Status', 'EVS', 'HPE'];
+      const headers = ['Roll No', 'GR No', 'Student Name', 'Parent Mobile', ...subjects.map(s => `${s.name} (/${meta.maxPerSub})`), 'Total', 'Max Marks', 'Percentage', 'Rank', 'Grade', 'Status', 'HPE'];
       const rows = results.map(r => [
-        r.student.roll, r.student.gr || '', r.student.name,
+        r.student.roll, r.student.gr || '', r.student.name, r.student.fatherPhone || r.student.motherPhone || '',
         ...subjects.map(s => r.subjectScores[s.id].raw),
         r.totalObtained, r.totalMax, r.percentage.toFixed(2), r.rank || '', r.grade, r.status,
-        r.student.evs || 'A', r.student.hpe || 'A'
+        r.student.hpe || 'A'
       ]);
 
       const csv = [headers, ...rows]
@@ -1906,15 +1978,13 @@ function doGet(e) {
         document.getElementById('stuName').value = s.name;
         document.getElementById('stuFatherPhone').value = s.fatherPhone || '';
         document.getElementById('stuMotherPhone').value = s.motherPhone || '';
-        document.getElementById('stuEvs').value = s.evs || 'A';
         document.getElementById('stuHpe').value = s.hpe || 'A';
-        document.getElementById('stuAttendance').value = s.attendance ?? 85;
       } else {
         document.getElementById('studentModalTitle').textContent = 'Add New Student';
         document.getElementById('editStudentId').value = '';
         const nextRoll = state.students.reduce((m, s) => Math.max(m, Number(s.roll) || 0), 0) + 1;
         document.getElementById('stuRoll').value = nextRoll;
-        document.getElementById('stuGr').value = `26-${100 + nextRoll}`;
+        document.getElementById('stuGr').value = '';
       }
       const modal = document.getElementById('studentModal');
       modal.classList.remove('hidden');
@@ -1977,9 +2047,7 @@ function doGet(e) {
           name: document.getElementById('stuName').value.trim(),
           fatherPhone: document.getElementById('stuFatherPhone').value.trim(),
           motherPhone: document.getElementById('stuMotherPhone').value.trim(),
-          evs: document.getElementById('stuEvs').value,
-          hpe: document.getElementById('stuHpe').value,
-          attendance: Number(document.getElementById('stuAttendance').value) || 0
+          hpe: document.getElementById('stuHpe').value
         };
         if (!payload.name) return;
 
@@ -1991,7 +2059,7 @@ function doGet(e) {
           state.students.push({
             id: 's_' + Date.now(),
             ...payload,
-            marks: { ut1: {}, term1: {}, ut2: {}, annual: {} }
+            marks: { sem1: {}, sem2: {} }
           });
           showToast(`Added ${payload.name}`, 'success');
         }
@@ -2008,6 +2076,18 @@ function doGet(e) {
 
       document.getElementById('marksTableBody').addEventListener('change', (e) => {
         if (e.target.classList.contains('mark-input')) handleMarkInputChange(e.target);
+      });
+
+      document.getElementById('studentDirectoryBody').addEventListener('change', (e) => {
+        if (e.target.classList.contains('gr-input')) {
+          const id = e.target.dataset.grStudent;
+          const st = state.students.find(s => s.id === id);
+          if (st) {
+            st.gr = e.target.value.trim();
+            saveState();
+            showToast(`GR No. updated for ${st.name}`, 'success');
+          }
+        }
       });
 
       // Merit filters & print
@@ -2199,14 +2279,12 @@ function doGet(e) {
             state.students.push({
               id: 'csv_' + Date.now() + '_' + idx,
               roll,
-              gr: cols[2] || `26-${100 + roll}`,
+              gr: cols[2] || '',
               name,
               fatherPhone: cols[3] || '',
               motherPhone: cols[4] || '',
-              evs: 'A',
               hpe: 'A',
-              attendance: 85,
-              marks: { ut1: {}, term1: {}, ut2: {}, annual: {} }
+              marks: { sem1: {}, sem2: {} }
             });
             added++;
           });
@@ -2273,7 +2351,7 @@ function doGet(e) {
             const rawRoll = pick(item, ['roll', 'rollNo', 'roll_no', 'Roll', 'RollNo', 'srNo', 'sr_no']);
             const roll = Number(rawRoll) || (idx + 1);
             const name = String(pick(item, ['name', 'studentName', 'student_name', 'fullName', 'full_name', 'Name']) || `Student ${roll}`).trim();
-            const gr = String(pick(item, ['gr', 'grNo', 'gr_no', 'seatNo', 'regNo']) || `26-${100 + roll}`).trim();
+            const gr = String(pick(item, ['gr', 'grNo', 'gr_no', 'seatNo', 'regNo']) || '').trim();
             const fatherPhone = String(pick(item, ['fatherPhone', 'fatherMobile', 'father_phone', 'fatherWhatsapp', 'father_whatsapp', 'parentPhone', 'parent_phone', 'phone', 'mobile', 'whatsapp', 'contact1', 'p1'])).trim();
             const motherPhone = String(pick(item, ['motherPhone', 'motherMobile', 'mother_phone', 'motherWhatsapp', 'mother_whatsapp', 'phone2', 'mobile2', 'contact2', 'p2'])).trim();
             const evs = String(pick(item, ['evs', 'evsGrade']) || 'A').trim();
@@ -2294,8 +2372,8 @@ function doGet(e) {
             attendance = Math.min(100, Math.max(0, Math.round(attendance)));
 
             const existingMarks = (item.marks && typeof item.marks === 'object')
-              ? { ut1: {}, term1: {}, ut2: {}, annual: {}, ...item.marks }
-              : { ut1: {}, term1: {}, ut2: {}, annual: {} };
+              ? migrateStudentMarks(item).marks
+              : { sem1: {}, sem2: {} };
 
             return {
               id: 'att_' + Date.now() + '_' + idx,
