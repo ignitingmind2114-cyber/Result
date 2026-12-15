@@ -555,7 +555,7 @@
           <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 class="font-display text-base font-bold text-slate-900 dark:text-white">Student Directory <span class="ml-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300" id="studentCountBadge">0</span></h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Manage roll numbers, GR numbers, parent mobile numbers, and HPE grades.</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Manage roll numbers, GR numbers, and parent mobile numbers.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <label class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/70 dark:bg-emerald-500/10 hover:bg-emerald-100/70 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 cursor-pointer transition">
@@ -586,7 +586,6 @@
                   <th class="py-3 px-3">GR No.</th>
                   <th class="py-3 px-3">Student Name</th>
                   <th class="py-3 px-3">Parent Mobile</th>
-                  <th class="py-3 px-3">HPE Grade</th>
                   <th class="py-3 px-5 text-right">Actions</th>
                 </tr>
               </thead>
@@ -633,12 +632,6 @@
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Mother's WhatsApp</label>
             <input id="stuMotherPhone" type="tel" placeholder="10-digit mobile" class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none" />
           </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">HPE Grade</label>
-          <select id="stuHpe" class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white outline-none">
-            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
-          </select>
         </div>
         <div class="pt-2 flex items-center justify-end gap-2">
           <button type="button" class="close-modal px-4 py-2 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Cancel</button>
@@ -1698,15 +1691,11 @@
             `}
           </div>
 
-          <!-- Parent Contact, HPE & Summary Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-xs">
+          <!-- Parent Contact & Summary Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-xs">
             <div class="border border-slate-300 rounded-2xl p-3 bg-white flex flex-col justify-between min-h-[62px]">
               <span class="text-slate-500 block">Parent's Mobile No.</span>
               <div class="mt-4 border-b border-slate-400"></div>
-            </div>
-            <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
-              <span class="text-slate-500 block">HPE Grade</span>
-              <span class="font-bold text-slate-900 text-sm">${escapeHtml(s.hpe || 'A')}</span>
             </div>
             <div class="border border-slate-200 rounded-2xl p-3 bg-slate-50/70">
               <span class="text-slate-500 block">Class Rank</span>
@@ -1768,8 +1757,7 @@
         }),
         `--------------------------------`,
         `Total: *${result.totalObtained}/${result.totalMax}* (${result.percentage.toFixed(2)}%)`,
-        `Result: *${result.status}* (${result.grade})${result.rank ? ` | Rank #${result.rank}` : ''}`,
-        `HPE Grade: ${s.hpe || 'A'}`
+        `Result: *${result.status}* (${result.grade})${result.rank ? ` | Rank #${result.rank}` : ''}`
       ].join('\n');
     }
 
@@ -1859,7 +1847,6 @@
           <td class="py-3 px-3 text-xs text-slate-600 dark:text-slate-400">
             ${s.fatherPhone ? `F: ${escapeHtml(s.fatherPhone)}` : ''}${s.fatherPhone && s.motherPhone ? ' &middot; ' : ''}${s.motherPhone ? `M: ${escapeHtml(s.motherPhone)}` : (!s.fatherPhone ? '—' : '')}
           </td>
-          <td class="py-3 px-3 text-xs font-semibold text-slate-700 dark:text-slate-300">${escapeHtml(s.hpe || 'A')}</td>
           <td class="py-3 px-5 text-right whitespace-nowrap space-x-2.5">
             <button type="button" data-action="edit-student" data-id="${s.id}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Edit</button>
             <button type="button" data-action="delete-student" data-id="${s.id}" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Delete</button>
@@ -1873,12 +1860,11 @@
       const results = computeAllResults().sort((a, b) => a.student.roll - b.student.roll);
       const subjects = getActiveSubjects();
       const meta = getExamMeta();
-      const headers = ['Roll No', 'GR No', 'Student Name', 'Parent Mobile', ...subjects.map(s => `${s.name} (/${meta.maxPerSub})`), 'Total', 'Max Marks', 'Percentage', 'Rank', 'Grade', 'Status', 'HPE'];
+      const headers = ['Roll No', 'GR No', 'Student Name', 'Parent Mobile', ...subjects.map(s => `${s.name} (/${meta.maxPerSub})`), 'Total', 'Max Marks', 'Percentage', 'Rank', 'Grade', 'Status'];
       const rows = results.map(r => [
         r.student.roll, r.student.gr || '', r.student.name, r.student.fatherPhone || r.student.motherPhone || '',
         ...subjects.map(s => r.subjectScores[s.id].raw),
-        r.totalObtained, r.totalMax, r.percentage.toFixed(2), r.rank || '', r.grade, r.status,
-        r.student.hpe || 'A'
+        r.totalObtained, r.totalMax, r.percentage.toFixed(2), r.rank || '', r.grade, r.status
       ]);
 
       const csv = [headers, ...rows]
@@ -1978,7 +1964,6 @@ function doGet(e) {
         document.getElementById('stuName').value = s.name;
         document.getElementById('stuFatherPhone').value = s.fatherPhone || '';
         document.getElementById('stuMotherPhone').value = s.motherPhone || '';
-        document.getElementById('stuHpe').value = s.hpe || 'A';
       } else {
         document.getElementById('studentModalTitle').textContent = 'Add New Student';
         document.getElementById('editStudentId').value = '';
@@ -2046,8 +2031,7 @@ function doGet(e) {
           gr: document.getElementById('stuGr').value.trim(),
           name: document.getElementById('stuName').value.trim(),
           fatherPhone: document.getElementById('stuFatherPhone').value.trim(),
-          motherPhone: document.getElementById('stuMotherPhone').value.trim(),
-          hpe: document.getElementById('stuHpe').value
+          motherPhone: document.getElementById('stuMotherPhone').value.trim()
         };
         if (!payload.name) return;
 
