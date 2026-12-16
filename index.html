@@ -1883,46 +1883,76 @@
 
     function getAppsScriptTemplate() {
       return `// Google Apps Script (Code.gs) for Shri Sadguru Junior College Result App (2-Way Laptop <-> Android Sync)
-// Deploy as Web App: Execute as "Me", Who has access "Anyone".
+// IMPORTANT: After pasting, click Deploy -> Manage deployments -> Edit -> Version: New version -> Deploy (Who has access: Anyone).
 function doPost(e) {
-  var data = JSON.parse(e.postData.contents);
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    var data = JSON.parse(raw);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
 
-  // 1. Update human-readable exam results tab
-  if (data.headers && data.rows) {
-    var sheetName = (data.examLabel || 'Results') + ' - ' + (data.className || 'Class');
-    var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
-    sheet.clear();
-    sheet.appendRow(data.headers);
-    data.rows.forEach(function(r) { sheet.appendRow(r); });
-  }
-
-  // 2. Save full app state in 40k-char chunks inside _APP_SYNC for pulling on Android/other devices
-  if (data.stateJson) {
-    var syncSheet = ss.getSheetByName('_APP_SYNC') || ss.insertSheet('_APP_SYNC');
-    syncSheet.clear();
-    var str = String(data.stateJson);
-    var chunkSize = 40000;
-    for (var i = 0; i < str.length; i += chunkSize) {
-      syncSheet.appendRow([str.substring(i, i + chunkSize)]);
+    // 1. Write human-readable exam results tab in a single batch
+    if (data.headers && data.rows && data.rows.length > 0) {
+      var safeName = ((data.examLabel || 'Results') + ' - ' + (data.className || 'Class')).replace(/[\[\]\*\?\/\\:]/g, '-').substring(0, 95);
+      var sheet = ss.getSheetByName(safeName) || ss.insertSheet(safeName);
+      sheet.clear();
+      var allRows = [data.headers].concat(data.rows);
+      sheet.getRange(1, 1, allRows.length, data.headers.length).setValues(allRows);
     }
-  }
 
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
-    .setMimeType(ContentService.MimeType.JSON);
+    // 2. Save full app state in 30k-char chunks inside _APP_SYNC for Android/Laptop Pull
+    if (data.stateJson) {
+      var syncSheet = ss.getSheetByName('_APP_SYNC') || ss.insertSheet('_APP_SYNC');
+      syncSheet.clear();
+      var str = String(data.stateJson);
+      var chunks = [];
+      for (var i = 0; i < str.length; i += 30000) {
+        chunks.push([str.substring(i, i + 30000)]);
+      }
+      if (chunks.length > 0) {
+        syncSheet.getRange(1, 1, chunks.length, 1).setValues(chunks);
+      }
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', students: (data.rows || []).length }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 function doGet(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var syncSheet = ss.getSheetByName('_APP_SYNC');
-  if (!syncSheet || syncSheet.getLastRow() === 0) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'empty' }))
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var syncSheet = ss.getSheetByName('_APP_SYNC');
+    var payload;
+    if (!syncSheet || syncSheet.getLastRow() === 0) {
+      payload = { status: 'empty' };
+    } else {
+      var values = syncSheet.getRange(1, 1, syncSheet.getLastRow(), 1).getValues();
+      var fullJson = values.map(function(row) { return row[0] || ''; }).join('');
+      payload = { status: 'ok', stateJson: fullJson };
+    }
+    var out = JSON.stringify(payload);
+    if (e && e.parameter && e.parameter.callback) {
+      return ContentService.createTextOutput(e.parameter.callback + '(' + out + ')')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService.createTextOutput(out)
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    var errOut = JSON.stringify({ status: 'error', message: err.toString() });
+    if (e && e.parameter && e.parameter.callback) {
+      return ContentService.createTextOutput(e.parameter.callback + '(' + errOut + ')')
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return ContentService.createTextOutput(errOut)
       .setMimeType(ContentService.MimeType.JSON);
   }
-  var values = syncSheet.getRange(1, 1, syncSheet.getLastRow(), 1).getValues();
-  var fullJson = values.map(function(row) { return row[0] || ''; }).join('');
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', stateJson: fullJson }))
-    .setMimeType(ContentService.MimeType.JSON);
 }`;
     }
 
@@ -2509,12 +2539,77 @@ function doGet(e) {
         copyTextToClipboard(getAppsScriptTemplate(), 'Apps Script Code.gs copied!');
       });
 
-      document.getElementById('btnPushToSheets').addEventListener('click', async () => {
-        const url = (document.getElementById('gasUrlInput').value || state.gasUrl || '').trim();
+      function validateGasUrl(rawUrl) {
+        const url = (rawUrl || '').trim();
         if (!url || !url.startsWith('https://')) {
-          showToast('Enter a valid https:// Apps Script Web App URL first', 'error');
-          return;
+          showToast('Enter a valid https:// Apps Script Web App URL', 'error');
+          return null;
         }
+        if (url.endsWith('/edit') || url.endsWith('/dev')) {
+          showToast('Use the deployed Web App URL ending in /exec (not /edit or /dev)', 'error');
+          return null;
+        }
+        return url;
+      }
+
+      function pullViaJsonp(url) {
+        return new Promise((resolve, reject) => {
+          const cbName = '__ssjcGasCb_' + Date.now();
+          const sep = url.includes('?') ? '&' : '?';
+          const script = document.createElement('script');
+          const timer = setTimeout(() => {
+            cleanup();
+            reject(new Error('JSONP timeout'));
+          }, 12000);
+          function cleanup() {
+            clearTimeout(timer);
+            delete window[cbName];
+            if (script.parentNode) script.parentNode.removeChild(script);
+          }
+          window[cbName] = (data) => {
+            cleanup();
+            resolve(data);
+          };
+          script.onerror = () => {
+            cleanup();
+            reject(new Error('Script load failed'));
+          };
+          script.src = `${url}${sep}callback=${cbName}&t=${Date.now()}`;
+          document.body.appendChild(script);
+        });
+      }
+
+      function applyPulledCloudData(data, url) {
+        if (!data || data.status === 'empty' || !data.stateJson) {
+          showToast('No cloud backup found yet — Push from laptop first', 'error');
+          return false;
+        }
+        if (data.status === 'error') {
+          showToast(`Sheet Error: ${data.message || 'Unknown error'}`, 'error');
+          return false;
+        }
+        const parsed = JSON.parse(data.stateJson);
+        if (!Array.isArray(parsed.students) || !parsed.settings) {
+          throw new Error('Invalid cloud state');
+        }
+        state = { ...parsed, gasUrl: url, theme: state.theme, students: parsed.students.map(migrateStudentMarks) };
+        saveState();
+        closeAllModals();
+        renderAll();
+        const pill = document.getElementById('syncStatusPill');
+        if (pill) pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Synced`;
+        showToast(`Pulled ${state.students.length} students from Cloud!`, 'success');
+        return true;
+      }
+
+      document.getElementById('btnPushToSheets').addEventListener('click', async () => {
+        const url = validateGasUrl(document.getElementById('gasUrlInput').value || state.gasUrl);
+        if (!url) return;
+        const btn = document.getElementById('btnPushToSheets');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Pushing...';
+
         const results = computeAllResults().sort((a, b) => a.student.roll - b.student.roll);
         const subjects = getActiveSubjects();
         const meta = getExamMeta();
@@ -2523,54 +2618,85 @@ function doGet(e) {
         const payload = {
           examLabel: meta.label,
           className: `${state.settings.className} ${state.settings.division}`,
-          headers: ['Roll', 'Name', ...subjects.map(s => s.name), 'Total', '%', 'Rank', 'Status'],
+          headers: ['Roll', 'GR No', 'Name', ...subjects.map(s => s.name), 'Total', '%', 'Rank', 'Status'],
           rows: results.map(r => [
-            r.student.roll, r.student.name,
+            r.student.roll, r.student.gr || '', r.student.name,
             ...subjects.map(s => r.subjectScores[s.id].raw),
             r.totalObtained, r.percentage, r.rank || '-', r.status
           ]),
           stateJson: JSON.stringify(state)
         };
         try {
-          await fetch(url, {
+          const res = await fetch(url, {
             method: 'POST',
-            mode: 'no-cors',
+            redirect: 'follow',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
           });
-          showToast('Full class data & results pushed to Cloud!', 'success');
+          const text = await res.text();
+          if (text.trim().startsWith('<')) {
+            showToast('Access denied — set Apps Script "Who has access" to Anyone & deploy New version', 'error');
+            return;
+          }
+          const data = JSON.parse(text);
+          if (data.status === 'ok') {
+            const pill = document.getElementById('syncStatusPill');
+            if (pill) pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cloud Synced`;
+            showToast(`Pushed ${results.length} students & full backup to Google Sheets!`, 'success');
+          } else {
+            showToast(`Sheet Error: ${data.message || 'Check Apps Script'}`, 'error');
+          }
         } catch (err) {
-          showToast('Push failed — verify URL or use JSON backup', 'error');
+          // Fallback to no-cors if browser blocks reading the Apps Script 302 redirect response
+          try {
+            await fetch(url, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(payload)
+            });
+            showToast('Push sent to Google Sheets — check your sheet tabs!', 'info');
+          } catch (e2) {
+            showToast('Push failed — verify internet & Web App URL', 'error');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
       });
 
       document.getElementById('btnPullFromSheets').addEventListener('click', async () => {
-        const url = (document.getElementById('gasUrlInput').value || state.gasUrl || '').trim();
-        if (!url || !url.startsWith('https://')) {
-          showToast('Paste your https:// Apps Script Web App URL first', 'error');
-          return;
-        }
+        const url = validateGasUrl(document.getElementById('gasUrlInput').value || state.gasUrl);
+        if (!url) return;
+        const btn = document.getElementById('btnPullFromSheets');
+        const origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.textContent = 'Pulling...';
         state.gasUrl = url;
         saveState();
-        showToast('Pulling data from Google Sheets...', 'info');
+
         try {
-          const res = await fetch(url, { method: 'GET' });
-          const data = await res.json();
-          if (data.status === 'empty' || !data.stateJson) {
-            showToast('No cloud backup found yet — Push from laptop first', 'error');
-            return;
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(`${url}${sep}t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+          const text = await res.text();
+          if (text.trim().startsWith('<')) {
+            throw new Error('HTML_RESPONSE');
           }
-          const parsed = JSON.parse(data.stateJson);
-          if (!Array.isArray(parsed.students) || !parsed.settings) {
-            throw new Error('Invalid cloud state');
-          }
-          state = { ...parsed, gasUrl: url, theme: state.theme };
-          saveState();
-          closeAllModals();
-          renderAll();
-          showToast(`Pulled ${state.students.length} students from Cloud!`, 'success');
+          const data = JSON.parse(text);
+          applyPulledCloudData(data, url);
         } catch (err) {
-          showToast('Pull failed — redeploy Apps Script with latest Code.gs (Access: Anyone)', 'error');
+          // Automatic JSONP fallback (bypasses CORS & multi-account Google redirects on Android/Desktop)
+          try {
+            const jsonpData = await pullViaJsonp(url);
+            applyPulledCloudData(jsonpData, url);
+          } catch (e2) {
+            showToast('Pull failed — paste latest Code.gs & Deploy -> New version (Access: Anyone)', 'error');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+          if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
         }
       });
 
