@@ -97,23 +97,86 @@
     }
     input[type="number"] { -moz-appearance: textfield; }
 
-    /* Print Styles for Marksheet & Class Register */
+    /* Print Styles for Marksheet & Multi-Page Class Register */
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @page register_landscape {
+      size: A4 landscape;
+      margin: 8mm;
+    }
     @media print {
-      body, html.dark body {
+      html, body, html.dark body {
         background: #ffffff !important;
         background-image: none !important;
         color: #000000 !important;
+        height: auto !important;
+        overflow: visible !important;
       }
       .no-print { display: none !important; }
       .print-only { display: block !important; }
+      main {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .overflow-hidden, .overflow-x-auto {
+        overflow: visible !important;
+      }
       .print-card {
         box-shadow: none !important;
         border: 2px solid #1e293b !important;
+        border-radius: 0 !important;
         margin: 0 !important;
-        padding: 18px !important;
+        padding: 16px !important;
         background: #ffffff !important;
         color: #0f172a !important;
+        break-inside: avoid;
         page-break-inside: avoid;
+      }
+      /* Multi-page Result Register (Roster) overrides */
+      .register-print-sheet {
+        page: register_landscape;
+        border: 1px solid #334155 !important;
+        padding: 8px !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        width: 100% !important;
+      }
+      .register-print-sheet table {
+        width: 100% !important;
+        font-size: 10.5px !important;
+        line-height: 1.25 !important;
+        border-collapse: collapse !important;
+      }
+      .register-print-sheet thead {
+        display: table-header-group !important;
+      }
+      .register-print-sheet tfoot {
+        display: table-footer-group !important;
+      }
+      .register-print-sheet tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .register-print-sheet th,
+      .register-print-sheet td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 5px 6px !important;
+        color: #0f172a !important;
+        background: transparent !important;
+      }
+      .register-print-sheet th {
+        background: #f1f5f9 !important;
+        font-weight: 700 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .register-print-sheet .reg-signatures {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
       .page-break { page-break-after: always; }
       #printBatchContainer { display: block !important; }
@@ -399,7 +462,7 @@
         </div>
 
         <!-- Printable Register Sheet -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden print-card">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft overflow-hidden print-card register-print-sheet">
           <div class="p-5 sm:p-6 border-b border-slate-200/80 dark:border-slate-800 text-center bg-gradient-to-b from-slate-50/90 to-white dark:from-slate-800/40 dark:to-slate-900">
             <div class="reg-logo-slot flex justify-center mb-2 hidden"></div>
             <p class="text-[11px] font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400 reg-sanstha"></p>
@@ -412,7 +475,7 @@
               <tbody id="meritTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80"></tbody>
             </table>
           </div>
-          <div class="hidden print-only p-6 mt-6">
+          <div class="hidden print-only p-6 mt-4 reg-signatures">
             <div class="grid grid-cols-3 gap-6 text-center text-xs font-semibold pt-8 text-slate-900">
               <div><div class="border-t border-slate-800 pt-1.5 reg-teacher">Class Teacher</div></div>
               <div><div class="border-t border-slate-800 pt-1.5">Exam Coordinator</div></div>
