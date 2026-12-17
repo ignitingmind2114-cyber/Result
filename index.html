@@ -99,29 +99,35 @@
 
     /* Print Styles for Marksheet & Multi-Page Class Register */
     @page {
-      size: A4 portrait;
-      margin: 10mm;
-    }
-    @page register_landscape {
-      size: A4 landscape;
+      size: A4;
       margin: 8mm;
     }
     @media print {
       html, body, html.dark body {
+        display: block !important;
         background: #ffffff !important;
         background-image: none !important;
         color: #000000 !important;
         height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
         overflow: visible !important;
       }
-      .no-print { display: none !important; }
-      .print-only { display: block !important; }
-      main {
+      #mainAppShell, main, .tab-panel, .animate-panel {
+        display: block !important;
+        min-height: 0 !important;
+        height: auto !important;
         max-width: none !important;
         width: 100% !important;
         padding: 0 !important;
         margin: 0 !important;
+        animation: none !important;
+        transform: none !important;
       }
+      .tab-panel.hidden { display: none !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
       .overflow-hidden, .overflow-x-auto {
         overflow: visible !important;
       }
@@ -130,26 +136,39 @@
         border: 2px solid #1e293b !important;
         border-radius: 0 !important;
         margin: 0 !important;
-        padding: 16px !important;
+        padding: 14px !important;
         background: #ffffff !important;
         color: #0f172a !important;
         break-inside: avoid;
         page-break-inside: avoid;
       }
-      /* Multi-page Result Register (Roster) overrides */
+      /* Multi-page Result Register (Roster) — starts on Page 1, zero blank pages, zero right-edge overflow */
       .register-print-sheet {
-        page: register_landscape;
-        border: 1px solid #334155 !important;
-        padding: 8px !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        break-before: auto !important;
+        page-break-before: auto !important;
         break-inside: auto !important;
         page-break-inside: auto !important;
-        width: 100% !important;
+      }
+      .register-print-sheet > div:first-child {
+        padding: 8px 6px 10px 6px !important;
+        border-bottom: 1.5px solid #1e293b !important;
+        margin-bottom: 6px !important;
+        background: #ffffff !important;
+      }
+      .register-print-sheet .reg-logo-slot img {
+        width: 44px !important;
+        height: 44px !important;
       }
       .register-print-sheet table {
         width: 100% !important;
-        font-size: 10.5px !important;
+        font-size: 9.5px !important;
         line-height: 1.25 !important;
         border-collapse: collapse !important;
+        table-layout: auto !important;
       }
       .register-print-sheet thead {
         display: table-header-group !important;
@@ -163,18 +182,23 @@
       }
       .register-print-sheet th,
       .register-print-sheet td {
-        border: 1px solid #cbd5e1 !important;
-        padding: 5px 6px !important;
+        border: 1px solid #94a3b8 !important;
+        padding: 3.5px 5px !important;
         color: #0f172a !important;
         background: transparent !important;
+        vertical-align: middle !important;
       }
       .register-print-sheet th {
-        background: #f1f5f9 !important;
+        background: #e2e8f0 !important;
         font-weight: 700 !important;
+        font-size: 9px !important;
+        white-space: nowrap !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
       .register-print-sheet .reg-signatures {
+        padding: 18px 8px 0 8px !important;
+        margin-top: 12px !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
