@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shri Sadguru Junior College — Modern Result Studio</title>
+  <meta name="theme-color" content="#4338ca" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SSJC Result" />
+  <link id="appFavicon" rel="icon" type="image/png" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M32 14L8 26l24 12 24-12-24-12zm-14 19v11c0 4 6.3 8 14 8s14-4 14-8V33l-14 7-14-7z' fill='%23fcd34d'/%3E%3C/svg%3E" />
+  <link id="appAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M32 14L8 26l24 12 24-12-24-12zm-14 19v11c0 4 6.3 8 14 8s14-4 14-8V33l-14 7-14-7z' fill='%23fcd34d'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -204,6 +209,13 @@
         border: 1px solid #cbd5e1 !important;
         padding: 3.5px 5px !important;
         vertical-align: middle !important;
+      }
+      /* Force dark crisp text even when printing from Dark Mode */
+      .register-print-sheet tbody td,
+      .register-print-sheet tbody td span:not(.reg-grade-pill):not(.reg-rank-top),
+      .register-print-sheet .reg-signatures,
+      .register-print-sheet .reg-signatures * {
+        color: #0f172a !important;
       }
       .register-print-sheet th {
         background-color: #1e3a8a !important;
@@ -1158,6 +1170,57 @@
       return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`;
     }
 
+    const DEFAULT_ICON_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234338ca'/%3E%3Cpath d='M32 14L8 26l24 12 24-12-24-12zm-14 19v11c0 4 6.3 8 14 8s14-4 14-8V33l-14 7-14-7z' fill='%23fcd34d'/%3E%3C/svg%3E";
+    let lastManifestBlobUrl = null;
+    let lastManifestLogoKey = null;
+
+    function updateAppIcons(logoSrc) {
+      const iconHref = logoSrc || DEFAULT_ICON_SVG;
+      const fav = document.getElementById('appFavicon');
+      const apple = document.getElementById('appAppleIcon');
+      if (fav && fav.getAttribute('href') !== iconHref) {
+        fav.setAttribute('href', iconHref);
+      }
+      if (apple && apple.getAttribute('href') !== iconHref) {
+        apple.setAttribute('href', iconHref);
+      }
+
+      // Dynamically update Web App Manifest blob so "Add to Home screen" uses the uploaded logo
+      const manifestKey = `${state.settings.college || ''}|${iconHref.slice(0, 64)}|${iconHref.length}`;
+      if (manifestKey === lastManifestLogoKey) return;
+      lastManifestLogoKey = manifestKey;
+
+      try {
+        const mimeType = iconHref.startsWith('data:image/svg+xml') ? 'image/svg+xml'
+          : iconHref.startsWith('data:image/jpeg') ? 'image/jpeg'
+          : 'image/png';
+        const manifest = {
+          name: `${state.settings.college || 'Shri Sadguru Junior College'} Result App`,
+          short_name: 'SSJC Result',
+          start_url: location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#f4f6fb',
+          theme_color: '#4338ca',
+          icons: [
+            { src: iconHref, sizes: '192x192', type: mimeType, purpose: 'any' },
+            { src: iconHref, sizes: '512x512', type: mimeType, purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const newUrl = URL.createObjectURL(blob);
+        let link = document.getElementById('appManifestLink');
+        if (!link) {
+          link = document.createElement('link');
+          link.id = 'appManifestLink';
+          link.rel = 'manifest';
+          document.head.appendChild(link);
+        }
+        link.href = newUrl;
+        if (lastManifestBlobUrl) URL.revokeObjectURL(lastManifestBlobUrl);
+        lastManifestBlobUrl = newUrl;
+      } catch (e) {}
+    }
+
     function renderHeader() {
       applyTheme();
       const logoBox = document.getElementById('headerLogoBox');
@@ -1169,6 +1232,7 @@
         logoBox.className = 'w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-brand-600/25 ring-1 ring-white/20 overflow-hidden';
         logoBox.innerHTML = getDefaultCrestSvg();
       }
+      updateAppIcons(logoSrc);
       document.getElementById('headerSanstha').textContent = state.settings.sanstha;
       document.getElementById('headerCollege').textContent = state.settings.college;
       document.getElementById('headerClassBadge').textContent = `${state.settings.className} • ${state.settings.division}`;
@@ -2373,17 +2437,21 @@ function doGet(e) {
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 240;
-            const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+            const maxDim = 512;
+            const size = Math.min(maxDim, Math.max(192, Math.max(img.width || 1, img.height || 1)));
+            const scale = Math.min(size / (img.width || 1), size / (img.height || 1));
+            const drawW = Math.round((img.width || 1) * scale);
+            const drawH = Math.round((img.height || 1) * scale);
             const canvas = document.createElement('canvas');
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.width = size;
+            canvas.height = size;
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, size, size);
+            ctx.drawImage(img, Math.round((size - drawW) / 2), Math.round((size - drawH) / 2), drawW, drawH);
             state.settings.logoUrl = canvas.toDataURL('image/png');
             saveState();
             renderAll();
-            showToast('College logo updated!', 'success');
+            showToast('College logo & app icon updated!', 'success');
           };
           img.onerror = () => showToast('Could not read that image file', 'error');
           img.src = ev.target.result;
